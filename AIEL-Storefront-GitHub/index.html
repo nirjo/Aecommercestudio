@@ -68,19 +68,47 @@
  </div>
 </header>
 <main id="main">
- <section aria-labelledby="hero-title" class="hero">
+ <section aria-label="Custom T-shirt highlights" aria-roledescription="carousel" class="hero">
   <div class="wrap herowrap">
    <div class="hero-copy">
+    <div class="hero-messages">
+     <div role="group" aria-roledescription="slide" aria-label="1 of 3" class="hero-message">
     <div class="eyebrow"><svg class="icon"><use href="#i-pin"/></svg>Printed in Puducherry</div>
     <h1 id="hero-title">Your idea.<br>Your <span>tee.<svg viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#d6ff3c" d="M2 15Q83 -3 213 5l-6 6 12 4Q114 11 12 27l1-5-12 1z"/></svg></span></h1>
     <p>Print your photo, logo or words on a cotton tee. Order just one or outfit the whole crew.</p>
+     </div>
+     <div role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true" class="hero-message">
+      <div class="eyebrow"><svg class="icon"><use href="#i-photo"/></svg>Signature · A4 photo print</div>
+      <h2>Your trip.<br>On a <span>tee.<svg viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#d6ff3c" d="M2 15Q83 -3 213 5l-6 6 12 4Q114 11 12 27l1-5-12 1z"/></svg></span></h2>
+      <p>Print a favourite photo and add a place, a date or a few words to remember the day.</p>
+     </div>
+     <div role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true" class="hero-message">
+      <div class="eyebrow"><svg class="icon"><use href="#i-shirt"/></svg>Elite · A3 + chest logo</div>
+      <h2>One crew.<br>One <span>look.<svg viewBox="0 0 220 28" preserveAspectRatio="none" aria-hidden="true"><path fill="#d6ff3c" d="M2 15Q83 -3 213 5l-6 6 12 4Q114 11 12 27l1-5-12 1z"/></svg></span></h2>
+      <p>Get matching oversized tees with a bold print on the back and your logo on the chest.</p>
+     </div>
+    </div>
     <div class="hero-actions">
      <button class="btn lime" data-custom="0"><svg class="icon"><use href="#i-pen"/></svg>Start customizing</button>
      <a class="btn outline" href="#shop">Shop packages</a>
     </div>
+    <div class="banner-controls" role="group" aria-label="Slideshow controls" hidden>
+     <button type="button" class="banner-toggle" aria-label="Pause slideshow">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+       <path class="pause-symbol" d="M3.5 2h3v12h-3zm6 0h3v12h-3z"/>
+       <path class="play-symbol" d="M4 2v12l10-6z"/>
+      </svg>
+     </button>
+     <button type="button" class="banner-step" aria-label="Show slide 1, custom T-shirts" aria-current="true"><span></span></button>
+     <button type="button" class="banner-step" aria-label="Show slide 2, Signature photo tees"><span></span></button>
+     <button type="button" class="banner-step" aria-label="Show slide 3, Elite crew tees"><span></span></button>
+    </div>
+    <div class="sr" role="status" id="bannerStatus"></div>
    </div>
    <div class="hero-art">
     <img fetchpriority="high" alt="Two models in cream Bloom and charcoal Pondy tees showing custom prints on the front and back" src="assets/studio.webp">
+    <img src="assets/photo-tee.webp" fetchpriority="low" decoding="async" aria-hidden="true" alt="Lavender T-shirt with a printed photo of three friends at sunset and the caption Pondy ’26">
+    <img src="assets/crew-tees.webp" fetchpriority="low" decoding="async" aria-hidden="true" alt="Matching navy Coast Club tees showing a small front logo and a large surf print on the back">
     <svg class="twinkle" viewBox="0 0 88 92" aria-hidden="true"><path d="M33 13C33 46 23 52 4 55c22 2 29 9 29 32 4-21 8-29 31-32-23-4-26-15-31-42ZM67 3c0 14-4 20-15 21 10 1 14 6 15 19 2-13 6-17 17-19C72 22 69 17 67 3Z" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>
     <a class="burst" href="#shop" aria-label="Shop packages from ₹499"><svg viewBox="0 0 120 120" aria-hidden="true" id="badge"></svg><span>FROM</span><strong>₹499</strong></a>
    </div>
