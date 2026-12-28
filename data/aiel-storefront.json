@@ -1,0 +1,610 @@
+{
+  "source": {
+    "repositoryUrl": "https://github.com/nirjo/Aecommercestudio.git",
+    "branch": "master",
+    "commitSha": "00e1c8fb82ee96b12886dea312737f05e2ce42fb",
+    "commitAuthor": "nirmalraj <32131587+nirjo@users.noreply.github.com>",
+    "commitDate": "2026-12-28T18:09:54+05:30",
+    "commitMessage": "Add Signature and Elite carousel slides and serve the AIEL storefront at the Vercel root",
+    "storefrontDirectory": "AIEL-Storefront-GitHub",
+    "vercelOutputDirectory": "AIEL-Storefront-GitHub"
+  },
+  "brand": {
+    "name": "AIEL Design & Printing Studio",
+    "shortName": "AIEL",
+    "subtitle": "Design & Printing Studio",
+    "location": "Puducherry, India",
+    "pageTitle": "AIEL Design & Printing Studio | Custom T-shirts in Puducherry",
+    "metaDescription": "Put your photo, artwork or words on a cotton tee. Compare A5, A4 and A3 prints, preview your design and request a quote from AIEL in Puducherry. Order from one piece.",
+    "bannerNotice": "No minimum order · Custom tees from ₹499",
+    "closingHeadline": "Share Your Idea. Approve Your Design. Wear Your Story.",
+    "copyright": "© 2026 AIEL Design & Printing Studio",
+    "currency": "INR",
+    "currencySymbol": "₹",
+    "locale": "en-IN",
+    "minOrderQty": 1,
+    "maxItemQty": 999,
+    "printMethod": "Direct-to-film (DTF) printing (printed on transfer film and heat-pressed onto cotton fabric)",
+    "supportedTextLanguages": [
+      "Tamil",
+      "English"
+    ]
+  },
+  "contact": {
+    "whatsappDisplay": "+91 91502 34277",
+    "whatsappNumberDigits": "919150234277",
+    "whatsappUrl": "https://wa.me/919150234277",
+    "instagramHandle": "@aieldesignstudio",
+    "instagramUrl": "https://www.instagram.com/aieldesignstudio/",
+    "pdfSampleEnquiry": "“Hi AIEL! Can I get one blue Signature T-shirt, regular fit, size M, with my photo centred on the front and ‘PONDY’ below it? Could I pick it up on Friday? Please send a preview and the total.”",
+    "pdfSampleApproval": "“I approve the latest mockup, the total and the pickup date. Please print.”"
+  },
+  "designSystem": {
+    "themeColor": "#111228",
+    "cssVariables": {
+      "ink": "#101127",
+      "lime": "#d6ff3c",
+      "purple": "#d9cdfc",
+      "soft": "#f2efff",
+      "line": "#dddce6",
+      "grey": "#555568",
+      "paper": "#f6f6f9"
+    },
+    "slideBackgrounds": [
+      {
+        "slide": 1,
+        "hex": "#d9cdfc"
+      },
+      {
+        "slide": 2,
+        "hex": "#fccfb5"
+      },
+      {
+        "slide": 3,
+        "hex": "#baf1e0"
+      }
+    ],
+    "fonts": [
+      {
+        "family": "DM",
+        "weight": 400,
+        "file": "assets/dm-400Regular.woff",
+        "license": "assets/dm-license.txt"
+      },
+      {
+        "family": "DM",
+        "weight": 700,
+        "file": "assets/dm-700Bold.woff",
+        "license": "assets/dm-license.txt"
+      },
+      {
+        "family": "Space",
+        "weight": 700,
+        "file": "assets/space.woff",
+        "license": "assets/space-license.txt"
+      }
+    ]
+  },
+  "heroSlides": [
+    {
+      "slideNumber": 1,
+      "eyebrow": "Printed in Puducherry",
+      "headline": "Your idea. Your tee.",
+      "description": "Print your photo, logo or words on a cotton tee. Order just one or outfit the whole crew.",
+      "image": "assets/studio.webp",
+      "imageAlt": "Two models in cream Bloom and charcoal Pondy tees showing custom prints on the front and back",
+      "backgroundHex": "#d9cdfc",
+      "linkedPackage": "Essential",
+      "startingPriceInr": 499
+    },
+    {
+      "slideNumber": 2,
+      "eyebrow": "Signature · A4 photo print",
+      "headline": "Your trip. On a tee.",
+      "description": "Print a favourite photo and add a place, a date or a few words to remember the day.",
+      "image": "assets/photo-tee.webp",
+      "imageAlt": "Lavender T-shirt with a printed photo of three friends at sunset and the caption Pondy ’26",
+      "backgroundHex": "#fccfb5",
+      "linkedPackage": "Signature",
+      "startingPriceInr": 699
+    },
+    {
+      "slideNumber": 3,
+      "eyebrow": "Elite · A3 + chest logo",
+      "headline": "One crew. One look.",
+      "description": "Get matching oversized tees with a bold print on the back and your logo on the chest.",
+      "image": "assets/crew-tees.webp",
+      "imageAlt": "Matching navy Coast Club tees showing a small front logo and a large surf print on the back",
+      "backgroundHex": "#baf1e0",
+      "linkedPackage": "Elite",
+      "startingPriceInr": 999
+    }
+  ],
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL",
+    "XXXL"
+  ],
+  "colors": [
+    {
+      "name": "Royal blue",
+      "hex": "#194393",
+      "inkContrastTheme": "dark",
+      "contrastTextHex": "#fff",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#ffffff",
+      "inkContrastTheme": "light",
+      "contrastTextHex": "#13142c",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "Black",
+      "hex": "#28282f",
+      "inkContrastTheme": "dark",
+      "contrastTextHex": "#fff",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "Ivory",
+      "hex": "#faf1df",
+      "inkContrastTheme": "light",
+      "contrastTextHex": "#13142c",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "Lavender",
+      "hex": "#cbbbeb",
+      "inkContrastTheme": "light",
+      "contrastTextHex": "#13142c",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "Navy",
+      "hex": "#222e51",
+      "inkContrastTheme": "dark",
+      "contrastTextHex": "#fff",
+      "packages": [
+        "Essential",
+        "Signature"
+      ]
+    },
+    {
+      "name": "Charcoal",
+      "hex": "#48474d",
+      "inkContrastTheme": "dark",
+      "contrastTextHex": "#fff",
+      "packages": [
+        "Elite"
+      ]
+    },
+    {
+      "name": "Washed navy",
+      "hex": "#3a4559",
+      "inkContrastTheme": "dark",
+      "contrastTextHex": "#fff",
+      "packages": [
+        "Elite"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "tierIndex": 0,
+      "name": "Essential",
+      "startingPriceInr": 499,
+      "printLabel": "A5 print",
+      "printFormat": "A5",
+      "printDimensionsCm": "14.8 × 21 cm",
+      "description": "Bring your ready-to-print artwork.",
+      "pdfDescription": "Send us finished artwork, like the wave above.",
+      "tip": "Small logos and graphics",
+      "fabricWeight": "160–180 GSM",
+      "fabricLabel": "Regular fit · 160–180 GSM cotton",
+      "fits": [
+        "Regular"
+      ],
+      "colors": [
+        "Royal blue",
+        "White",
+        "Black",
+        "Ivory",
+        "Lavender",
+        "Navy"
+      ],
+      "printPositions": [
+        "Left chest",
+        "Centre front",
+        "Back"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "sampleDescription": "Royal blue T-shirt with a small wave print on the left chest",
+      "spriteAsset": "assets/collection.webp",
+      "spritePosition": "0% 0% (top-left quadrant)",
+      "canvasPreviewWidthPx": 112,
+      "guideSvgPrintBox": {
+        "x": 62,
+        "y": 36,
+        "width": 17
+      }
+    },
+    {
+      "tierIndex": 1,
+      "name": "Signature",
+      "startingPriceInr": 699,
+      "printLabel": "A4 print",
+      "printFormat": "A4",
+      "printDimensionsCm": "21 × 29.7 cm",
+      "description": "Add a name, date or text to a photo.",
+      "pdfDescription": "We can add a name or date to your photo.",
+      "tip": "Photos and personal messages",
+      "fabricWeight": "180–200 GSM",
+      "fabricLabel": "Regular or oversized · 180–200 GSM cotton",
+      "fits": [
+        "Regular",
+        "Oversized"
+      ],
+      "colors": [
+        "Ivory",
+        "Black",
+        "White",
+        "Lavender",
+        "Royal blue",
+        "Navy"
+      ],
+      "printPositions": [
+        "Centre front",
+        "Back",
+        "Left chest"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "sampleDescription": "Ivory T-shirt with a yellow flower and a purple Bloom print",
+      "spriteAsset": "assets/collection.webp",
+      "spritePosition": "100% 0% (top-right quadrant)",
+      "canvasPreviewWidthPx": 165,
+      "guideSvgPrintBox": {
+        "x": 44,
+        "y": 31,
+        "width": 32
+      }
+    },
+    {
+      "tierIndex": 2,
+      "name": "Elite",
+      "startingPriceInr": 999,
+      "printLabel": "A3 + chest logo",
+      "printFormat": "A3",
+      "printDimensionsCm": "29.7 × 42 cm",
+      "description": "Combine photos and text with a chest logo.",
+      "pdfDescription": "We can combine photos and text for a back print.",
+      "tip": "Large back design plus a chest logo",
+      "fabricWeight": "220–240 GSM",
+      "fabricLabel": "Oversized acid wash · 220–240 GSM cotton",
+      "fits": [
+        "Oversized acid wash"
+      ],
+      "colors": [
+        "Charcoal",
+        "Washed navy"
+      ],
+      "printPositions": [
+        "Back + left chest"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "sampleDescription": "Charcoal acid-wash T-shirt with large Pondy surf print on the back",
+      "spriteAsset": "assets/collection.webp",
+      "spritePosition": "0% 100% (bottom-left quadrant)",
+      "canvasPreviewWidthPx": 236,
+      "guideSvgPrintBox": {
+        "x": 37,
+        "y": 24,
+        "width": 46
+      }
+    }
+  ],
+  "orderFlow": {
+    "modes": [
+      "Pickup in Puducherry",
+      "Delivery"
+    ],
+    "deliveryPinValidation": {
+      "pattern": "^[1-9]\\d{5}$",
+      "digits": 6
+    },
+    "artworkUpload": {
+      "acceptedMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+      ],
+      "maxSizeBytes": 12582912,
+      "maxSizeMB": 12,
+      "maxTextLength": 48
+    },
+    "localStorageKey": "aiel-bag-v1",
+    "printSizeNote": "These are maximum print areas. The artwork keeps its proportions. Your final mockup shows the actual position on your chosen tee.",
+    "pricingDisclaimer": "Estimated starting prices per T-shirt. GST and delivery are extra. We’ll confirm your final price before printing.",
+    "paymentNote": "This site has no payment processor or order database. Quotes are drafted for WhatsApp and original artwork is attached by the customer in chat.",
+    "websiteSteps": [
+      {
+        "step": 1,
+        "title": "Share your idea",
+        "description": "Send a photo, logo, sketch or the exact words you want in Tamil or English.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "0% 0% (top-left quadrant)",
+        "sceneAlt": "A phone displaying a flower design on cotton tees in different colours"
+      },
+      {
+        "step": 2,
+        "title": "Choose your T-shirt",
+        "description": "Pick a cotton weight, fit and colour. Add the quantity for each size from S to XXXL.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "0% 0% (top-left quadrant)",
+        "sceneAlt": "A phone displaying a flower design on cotton tees in different colours"
+      },
+      {
+        "step": 3,
+        "title": "Place the print",
+        "description": "Choose a print size and position. Try the left chest, centre front or back.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "100% 0% (top-right quadrant)",
+        "sceneAlt": "Reviewing a digital mockup of a cream T-shirt on a tablet"
+      },
+      {
+        "step": 4,
+        "title": "Review your mockup",
+        "description": "We’ll send a digital preview of your tee. Check the crop, colours and spelling.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "100% 0% (top-right quadrant)",
+        "sceneAlt": "Reviewing a digital mockup of a cream T-shirt on a tablet"
+      },
+      {
+        "step": 5,
+        "title": "Approve your order",
+        "description": "Request any changes, then confirm the final design, total price and ready date.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "0% 100% (bottom-left quadrant)",
+        "sceneAlt": "A printer peeling the film from a freshly pressed Bloom tee"
+      },
+      {
+        "step": 6,
+        "title": "We print and press",
+        "description": "For direct-to-film (DTF) printing, we print on film and heat-press the design onto your tee.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "0% 100% (bottom-left quadrant)",
+        "sceneAlt": "A printer peeling the film from a freshly pressed Bloom tee"
+      },
+      {
+        "step": 7,
+        "title": "We check and pack",
+        "description": "We check the print, sizes and count, then fold each tee into premium packaging.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "100% 100% (bottom-right quadrant)",
+        "sceneAlt": "A customer receiving her printed tee in a presentation box"
+      },
+      {
+        "step": 8,
+        "title": "Receive your tee",
+        "description": "Collect your finished order in Puducherry or arrange delivery to your address.",
+        "sceneAsset": "assets/process.webp",
+        "scenePosition": "100% 100% (bottom-right quadrant)",
+        "sceneAlt": "A customer receiving her printed tee in a presentation box"
+      }
+    ],
+    "pdfGuideSteps": [
+      {
+        "step": 1,
+        "title": "Send your idea and sizes",
+        "description": "WhatsApp your original photo, logo or exact wording in Tamil or English. Tell us the fit, colour, quantity in each size and when you need it. Add your PIN code for delivery."
+      },
+      {
+        "step": 2,
+        "title": "Choose where the design goes",
+        "description": "Choose a print size and position. For a two-sided design, check both views. Print areas in cm: A5 14.8 × 21, A4 21 × 29.7, A3 29.7 × 42."
+      },
+      {
+        "step": 3,
+        "title": "Review your mockup",
+        "description": "A mockup is a digital preview of your T-shirt. Check the spelling, colours, photo crop, print size and position. Ask us to revise anything that needs changing."
+      },
+      {
+        "step": 4,
+        "title": "Approve the design and total",
+        "description": "Check the quote for design fees, extra prints, GST and delivery. Confirm the sizes, quantities, ready date and payment terms before you approve."
+      },
+      {
+        "step": 5,
+        "title": "We print, check and pack",
+        "description": "We print the design on transfer film and use a heat press to apply it to the fabric. We check the print edges, placement, shirt sizes and count before packing."
+      },
+      {
+        "step": 6,
+        "title": "Collect your order or choose delivery",
+        "description": "We’ll let you know when your order is ready in Puducherry or on its way. Check it against your approved preview and message us if anything looks wrong."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "id": 1,
+      "question": "Can I order just one T-shirt?",
+      "answer": "Yes. Start with one tee or add separate sizes to your bag. For a team or bulk order, send us the quantity in each size and we’ll quote the group price."
+    },
+    {
+      "id": 2,
+      "question": "What if I don’t have a finished design?",
+      "answer": "Share a photo or describe your idea in WhatsApp. Signature covers basic edits such as adding a name. For a larger layout with a chest logo, try Elite. We’ll confirm the work and cost with you first."
+    },
+    {
+      "id": 3,
+      "question": "Which print size should I choose?",
+      "answer": "A5 works for small graphics, A4 for a centred photo and A3 for a statement back print. The print area is the maximum space for your design."
+    },
+    {
+      "id": 4,
+      "question": "What does GSM mean?",
+      "answer": "GSM is the weight of one square metre of fabric in grams. Choose a lower weight for a lighter tee or a higher weight for a heavier feel. Ask us for measurements for your chosen fit before ordering."
+    },
+    {
+      "id": 5,
+      "question": "How do I send my artwork and pay?",
+      "answer": "Request a quote from your bag, then attach your original photo or logo in WhatsApp. We’ll confirm availability, any design fees, GST, delivery and payment details in the chat. We only print after you approve the design and total."
+    },
+    {
+      "id": 6,
+      "question": "When will my order be ready?",
+      "answer": "Tell us when you need it and whether you prefer pickup or delivery. We’ll check stock, the design work and your delivery PIN code, then confirm the date with your quote."
+    }
+  ],
+  "assets": [
+    {
+      "filename": "AIEL-Custom-T-Shirt-Guide.pdf",
+      "relativePath": "assets/AIEL-Custom-T-Shirt-Guide.pdf",
+      "category": "document",
+      "format": "PDF",
+      "sizeBytes": 3962457,
+      "dimensions": "2 pages",
+      "notes": "Customer guide covering Custom T-shirts pricing/packages, WhatsApp QR, and How Your Order Works."
+    },
+    {
+      "filename": "collection.webp",
+      "relativePath": "assets/collection.webp",
+      "category": "image",
+      "format": "WebP (VP8)",
+      "sizeBytes": 240112,
+      "dimensions": "1254x1254",
+      "notes": "2x2 sprite sheet of 627x627 tiles: top-left Essential, top-right Signature, bottom-left Elite, bottom-right blank tee canvas base."
+    },
+    {
+      "filename": "crew-tees.webp",
+      "relativePath": "assets/crew-tees.webp",
+      "category": "image",
+      "format": "WebP (VP8)",
+      "sizeBytes": 232026,
+      "dimensions": "1402x1122",
+      "notes": "Hero slide 3 image: matching navy Coast Club tees showing a small front logo and a large surf print on the back."
+    },
+    {
+      "filename": "photo-tee.webp",
+      "relativePath": "assets/photo-tee.webp",
+      "category": "image",
+      "format": "WebP (VP8)",
+      "sizeBytes": 129942,
+      "dimensions": "1402x1122",
+      "notes": "Hero slide 2 image: lavender T-shirt with a printed photo of three friends at sunset and the caption Pondy ’26."
+    },
+    {
+      "filename": "process.webp",
+      "relativePath": "assets/process.webp",
+      "category": "image",
+      "format": "WebP (VP8)",
+      "sizeBytes": 285308,
+      "dimensions": "1536x1024",
+      "notes": "2x2 sprite sheet for the 4 How It Works visual scenes (each tile 768x512, 1.5 aspect ratio)."
+    },
+    {
+      "filename": "studio.webp",
+      "relativePath": "assets/studio.webp",
+      "category": "image",
+      "format": "WebP (VP8)",
+      "sizeBytes": 319892,
+      "dimensions": "1402x1122",
+      "notes": "Hero slide 1 image: two models in cream Bloom and charcoal Pondy tees showing custom prints on the front and back."
+    },
+    {
+      "filename": "mark.svg",
+      "relativePath": "assets/mark.svg",
+      "category": "image",
+      "format": "SVG",
+      "sizeBytes": 220,
+      "dimensions": "50x50 viewBox",
+      "notes": "AIEL favicon/brand mark (#101126 rounded square with #d8ff41 A monogram)."
+    },
+    {
+      "filename": "dm-400Regular.woff",
+      "relativePath": "assets/dm-400Regular.woff",
+      "category": "font",
+      "format": "WOFF",
+      "sizeBytes": 21348,
+      "dimensions": "",
+      "notes": "DM Sans 400 Regular font subset."
+    },
+    {
+      "filename": "dm-700Bold.woff",
+      "relativePath": "assets/dm-700Bold.woff",
+      "category": "font",
+      "format": "WOFF",
+      "sizeBytes": 21444,
+      "dimensions": "",
+      "notes": "DM Sans 700 Bold font subset."
+    },
+    {
+      "filename": "dm-license.txt",
+      "relativePath": "assets/dm-license.txt",
+      "category": "license",
+      "format": "TXT",
+      "sizeBytes": 4482,
+      "dimensions": "",
+      "notes": "SIL Open Font License Version 1.1 for DM Sans Project Authors."
+    },
+    {
+      "filename": "space.woff",
+      "relativePath": "assets/space.woff",
+      "category": "font",
+      "format": "WOFF",
+      "sizeBytes": 21080,
+      "dimensions": "",
+      "notes": "Space Grotesk 700 Bold font subset."
+    },
+    {
+      "filename": "space-license.txt",
+      "relativePath": "assets/space-license.txt",
+      "category": "license",
+      "format": "TXT",
+      "sizeBytes": 4495,
+      "dimensions": "",
+      "notes": "SIL Open Font License Version 1.1 for Space Grotesk Project Authors."
+    }
+  ]
+}

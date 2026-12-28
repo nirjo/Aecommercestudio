@@ -1,0 +1,42 @@
+section,key,value
+source,repository_url,https://github.com/nirjo/Aecommercestudio.git
+source,branch,master
+source,commit_sha,00e1c8fb82ee96b12886dea312737f05e2ce42fb
+source,commit_author,nirmalraj <32131587+nirjo@users.noreply.github.com>
+source,commit_date,2026-12-28T18:09:54+05:30
+brand,name,AIEL Design & Printing Studio
+brand,short_name,AIEL
+brand,subtitle,Design & Printing Studio
+brand,location,"Puducherry, India"
+brand,page_title,AIEL Design & Printing Studio | Custom T-shirts in Puducherry
+brand,meta_description,"Put your photo, artwork or words on a cotton tee. Compare A5, A4 and A3 prints, preview your design and request a quote from AIEL in Puducherry. Order from one piece."
+brand,banner_notice,No minimum order · Custom tees from ₹499
+brand,closing_headline,Share Your Idea. Approve Your Design. Wear Your Story.
+brand,copyright,© 2026 AIEL Design & Printing Studio
+brand,currency,INR
+brand,currency_symbol,₹
+brand,min_order_qty,1
+brand,max_item_qty,999
+brand,print_method,Direct-to-film (DTF) printing (printed on transfer film and heat-pressed onto cotton fabric)
+brand,supported_text_languages,Tamil; English
+contact,whatsapp_display,+91 91502 34277
+contact,whatsapp_url,https://wa.me/919150234277
+contact,instagram_handle,@aieldesignstudio
+contact,instagram_url,https://www.instagram.com/aieldesignstudio/
+contact,pdf_sample_enquiry,"“Hi AIEL! Can I get one blue Signature T-shirt, regular fit, size M, with my photo centred on the front and ‘PONDY’ below it? Could I pick it up on Friday? Please send a preview and the total.”"
+contact,pdf_sample_approval,"“I approve the latest mockup, the total and the pickup date. Please print.”"
+order_flow,delivery_modes,Pickup in Puducherry; Delivery
+order_flow,delivery_pin_regex,^[1-9]\d{5}$
+order_flow,artwork_accepted_mime_types,image/png; image/jpeg; image/webp
+order_flow,artwork_max_size_mb,12
+order_flow,custom_text_max_length,48
+order_flow,local_storage_key,aiel-bag-v1
+order_flow,pricing_disclaimer,Estimated starting prices per T-shirt. GST and delivery are extra. We’ll confirm your final price before printing.
+design_system,theme_color,#111228
+design_system,color_ink,#101127
+design_system,color_lime,#d6ff3c
+design_system,color_purple,#d9cdfc
+design_system,color_soft,#f2efff
+design_system,color_line,#dddce6
+design_system,color_grey,#555568
+design_system,color_paper,#f6f6f9
