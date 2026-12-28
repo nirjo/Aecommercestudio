@@ -190,26 +190,40 @@ document.addEventListener('DOMContentLoaded', async () => {
           <h3>Create Product</h3>
           <form id="prodForm" class="addon-row">
             <input name="name" placeholder="Name" required style="flex:1">
-            <input name="category" placeholder="Category" value="Custom Tees" style="width:140px">
-            <input name="base_price_inr" type="number" placeholder="Price" value="799" style="width:100px">
-            <input name="hsn_code" placeholder="HSN" value="6109" style="width:90px">
-            <input name="gst_rate" type="number" placeholder="GST%" value="5" style="width:80px">
+            <input name="category" placeholder="Category" value="Custom Tees" style="width:130px">
+            <input name="image_url" placeholder="Image URL" value="assets/collection.webp" style="width:160px">
+            <input name="base_price_inr" type="number" placeholder="Price" value="799" style="width:90px">
+            <input name="hsn_code" placeholder="HSN" value="6109" style="width:80px">
+            <input name="gst_rate" type="number" placeholder="GST%" value="5" style="width:75px">
             <button class="btn lime addon-btn-sm" type="submit">Add Product</button>
           </form>
         </div>
+        <div class="addon-card" style="margin-bottom:20px">
+          <h3>Add Variant to Product</h3>
+          <form id="varForm" class="addon-row">
+            <select name="productId" style="width:150px">${products.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+            <input name="sku" placeholder="SKU" required style="width:130px">
+            <input name="color" placeholder="Color" value="Black" required style="width:100px">
+            <input name="size" placeholder="Size" value="M" required style="width:70px">
+            <input name="fit" placeholder="Fit" value="Regular" required style="width:100px">
+            <input name="stock" type="number" placeholder="Stock" value="15" required style="width:80px">
+            <button class="btn dark addon-btn-sm" type="submit">Add Variant</button>
+          </form>
+        </div>
         <div class="addon-table-wrap"><table class="addon-table">
-          <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>HSN</th><th>GST %</th><th>Active</th><th>Save</th></tr></thead>
+          <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Image</th><th>Price</th><th>HSN</th><th>GST %</th><th>Active</th><th>Actions</th></tr></thead>
           <tbody>
             ${products.map(p => `
               <tr>
                 <td>${p.id}</td>
                 <td><input value="${esc(p.name)}" data-pname="${p.id}"></td>
-                <td><input value="${esc(p.category)}" data-pcat="${p.id}" style="width:130px"></td>
-                <td><input type="number" value="${Number(p.base_price_inr)}" data-pprice="${p.id}" style="width:90px"></td>
-                <td><input value="${esc(p.hsn_code)}" data-phsn="${p.id}" style="width:80px"></td>
-                <td><input type="number" value="${Number(p.gst_rate)}" data-pgst="${p.id}" style="width:70px"></td>
+                <td><input value="${esc(p.category)}" data-pcat="${p.id}" style="width:120px"></td>
+                <td><input value="${esc(p.image_url)}" data-pimg="${p.id}" style="width:140px"></td>
+                <td><input type="number" value="${Number(p.base_price_inr)}" data-pprice="${p.id}" style="width:80px"></td>
+                <td><input value="${esc(p.hsn_code)}" data-phsn="${p.id}" style="width:70px"></td>
+                <td><input type="number" value="${Number(p.gst_rate)}" data-pgst="${p.id}" style="width:65px"></td>
                 <td><input type="checkbox" ${p.is_active ? 'checked' : ''} data-pactive="${p.id}" style="width:auto"></td>
-                <td><button class="btn dark addon-btn-sm" data-psave="${p.id}">Save</button></td>
+                <td class="addon-row"><button class="btn dark addon-btn-sm" data-psave="${p.id}">Save</button><button class="btn outline addon-btn-sm" data-pdel="${p.id}">Deactivate</button></td>
               </tr>`).join('')}
           </tbody>
         </table></div>`;
@@ -219,10 +233,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         await api('/api/admin/products', {
           method: 'POST',
           body: {
-            name: fd.get('name'), category: fd.get('category'), base_price_inr: Number(fd.get('base_price_inr')),
+            name: fd.get('name'), category: fd.get('category'), image_url: fd.get('image_url'),
+            base_price_inr: Number(fd.get('base_price_inr')),
             hsn_code: fd.get('hsn_code'), gst_rate: Number(fd.get('gst_rate')),
             variants: [{ color: 'Black', size: 'M', fit: 'Regular', stock: 20 }]
           }
+        });
+        loadTab('products');
+      };
+      document.getElementById('varForm').onsubmit = async e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        await api(`/api/admin/products/${fd.get('productId')}/variants`, {
+          method: 'POST',
+          body: { sku: fd.get('sku'), color: fd.get('color'), size: fd.get('size'), fit: fd.get('fit'), stock: Number(fd.get('stock')) }
         });
         loadTab('products');
       };
@@ -234,12 +258,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             body: {
               name: body.querySelector(`[data-pname="${id}"]`).value,
               category: body.querySelector(`[data-pcat="${id}"]`).value,
+              image_url: body.querySelector(`[data-pimg="${id}"]`).value,
               base_price_inr: Number(body.querySelector(`[data-pprice="${id}"]`).value),
               hsn_code: body.querySelector(`[data-phsn="${id}"]`).value,
               gst_rate: Number(body.querySelector(`[data-pgst="${id}"]`).value),
               is_active: body.querySelector(`[data-pactive="${id}"]`).checked
             }
           });
+          loadTab('products');
+        };
+      });
+      body.querySelectorAll('[data-pdel]').forEach(btn => {
+        btn.onclick = async () => {
+          await api(`/api/admin/products/${btn.dataset.pdel}`, { method: 'DELETE' });
           loadTab('products');
         };
       });

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let wishlistIds = new Set(getGuestWishlist());
   let addresses = [];
   let appliedCoupon = null;
+  let lastOrderConfirmation = null;
 
   try {
     const [cfg, cat, me] = await Promise.all([
@@ -166,7 +167,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (bagContent.querySelector('.addon-bag-enhanced')) return;
       const bagMain = bagContent.querySelector('.bagmain');
       const bagBottom = bagContent.querySelector('.bagbottom');
-      if (!bagMain || !bagBottom) return;
+      if (!bagMain || !bagBottom) {
+        const emptyEl = bagContent.querySelector('.empty');
+        if (emptyEl) {
+          const marker = document.createElement('div');
+          marker.className = 'addon-bag-enhanced';
+          marker.style.marginBottom = '16px';
+          const confHtml = lastOrderConfirmation
+            ? `<div class="addon-alert success" style="margin-bottom:14px;text-align:left">Order <strong>${esc(lastOrderConfirmation.order.order_number)}</strong> placed! Invoice <strong>${esc(lastOrderConfirmation.invoice.invoice_number)}</strong> (${inr(lastOrderConfirmation.order.total_inr)}).<br><a class="inline" href="/api/orders/${lastOrderConfirmation.order.id}/invoice.pdf?orderNumber=${encodeURIComponent(lastOrderConfirmation.order.order_number)}&phone=${encodeURIComponent(lastOrderConfirmation.order.customer_phone)}" target="_blank">Download GST Invoice PDF</a> · <a class="inline" href="/orders">View Orders</a></div>`
+            : '';
+          marker.innerHTML = `${confHtml}<div class="addon-row" style="justify-content:center;gap:14px">${flags.wishlist ? '<a class="textbtn" href="/wishlist">Wishlist</a>' : ''}${flags.accounts ? '<a class="textbtn" href="/orders">Orders</a>' : ''}${flags.accounts ? `<a class="textbtn" href="/account">${user ? 'Account' : 'Sign in'}</a>` : ''}</div>`;
+          emptyEl.prepend(marker);
+        }
+        return;
+      }
 
       const marker = document.createElement('div');
       marker.className = 'addon-bag-enhanced';
@@ -351,8 +365,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             };
             const created = await api('/api/orders', { method: 'POST', body: payload });
             appliedCoupon = null;
+            lastOrderConfirmation = created;
             setBag([]);
-            resBox.innerHTML = `<div class="addon-alert success">Order <strong>${esc(created.order.order_number)}</strong> placed! Invoice <strong>${esc(created.invoice.invoice_number)}</strong> (${inr(created.order.total_inr)}). <a class="inline" href="/api/orders/${created.order.id}/invoice.pdf?orderNumber=${encodeURIComponent(created.order.order_number)}&phone=${encodeURIComponent(created.order.customer_phone)}" target="_blank">Download GST Invoice PDF</a></div>`;
           } catch (err) {
             resBox.innerHTML = `<div class="addon-alert error">${esc(err.message)}</div>`;
           }
