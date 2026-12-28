@@ -6,6 +6,9 @@ const { Router } = require('./router');
 const { sendJson, sendError } = require('./http-utils');
 const { registerAuthRoutes } = require('./routes/auth');
 const { registerAccountRoutes } = require('./routes/account');
+const { registerCatalogRoutes } = require('./routes/catalog');
+const { registerWishlistRoutes } = require('./routes/wishlist');
+const { registerCouponRoutes } = require('./routes/coupons');
 
 let bootstrapPromise = null;
 async function ensureBootstrapped() {
@@ -55,6 +58,9 @@ function buildRouter() {
 
   registerAuthRoutes(router);
   registerAccountRoutes(router);
+  registerCatalogRoutes(router);
+  registerWishlistRoutes(router);
+  registerCouponRoutes(router);
 
   return router;
 }
