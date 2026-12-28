@@ -11,7 +11,7 @@
 | `DATABASE_URL` | Prod (Vercel) | _(uses PGlite locally)_ | PostgreSQL connection string (Neon / Supabase / Vercel Postgres). |
 | `DATABASE_SSL` | Optional | `true` for remote URLs | Set `false` for local Postgres without SSL. |
 | `ADMIN_EMAIL` | Optional | `admin@aielstudio.in` | Initial admin email created by `seed.js`. |
-| `ADMIN_PASSWORD` | Optional | `AielAdmin#2026` | Initial admin password created by `seed.js`. |
+| `ADMIN_PASSWORD` | Required in prod | _(random generated if omitted)_ | Initial admin password used by `seed.js` when creating the admin account. |
 | `SELLER_NAME` | Optional | `AIEL Design & Printing Studio` | Seller legal name printed on GST invoices. |
 | `SELLER_GSTIN` | Optional | `34AABCA1234D1Z5` | Seller 15-char GSTIN printed on GST invoices. |
 | `SELLER_STATE` | Optional | `Puducherry` | Seller state used to split CGST+SGST vs IGST. |
@@ -43,5 +43,5 @@ Runs `tests/e2e.test.js` in-memory against PGlite covering auth, wishlist merge,
 3. **Product details & Pincode (`/product?id=1`)**: Select fit/color/size to inspect variant stock, check PIN `605001` (COD yes), `700001` (COD no), `799999` (unserviceable), and add Related / Frequently Bought Together items.
 4. **Coupons & Checkout (`Your bag`)**: Apply `PONDY10`, `FLAT100` (min ₹899), or `FREESHIP`, choose shipping method, and click **Place Order & Generate GST Invoice** (or keep using **Request quote on WhatsApp**).
 5. **Order History & GST Invoice (`/orders`)**: Download the generated `INV/2026-27/...` PDF, test **Reorder**, or request a return/review once delivered.
-6. **Admin Back Office (`/admin`)**: Sign in with your admin account (`admin@aielstudio.in` / `AielAdmin#2026` by default) to update order statuses, generate AWB shipments, restock variants, approve refunds (auto-generating `CN/...` credit notes), moderate reviews, edit products/coupons/seller GSTIN, and export CSV reports.
+6. **Admin Back Office (`/admin`)**: Sign in with your configured `ADMIN_EMAIL` / `ADMIN_PASSWORD` to update order statuses, generate AWB shipments, restock variants, approve refunds (auto-generating `CN/...` credit notes), moderate reviews, edit products/coupons/seller GSTIN, and export CSV reports.
 7. **Data Export (`/account`)**: Download personal account data as JSON or CSV.

@@ -1,10 +1,13 @@
 'use strict';
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const { createLocalServer } = require('../server/local');
 const db = require('../server/db');
 
 async function run() {
   process.env.PGLITE_DATA_DIR = ':memory:';
+  const testAdminPass = crypto.randomBytes(12).toString('hex');
+  process.env.ADMIN_PASSWORD = testAdminPass;
   const server = createLocalServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -121,7 +124,7 @@ async function run() {
     const adminLogin = await fetch(`${base}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'admin@aielstudio.in', password: 'AielAdmin#2026' })
+      body: JSON.stringify({ email: 'admin@aielstudio.in', password: testAdminPass })
     });
     assert.equal(adminLogin.status, 200);
     const adminCookie = adminLogin.headers.get('set-cookie').split(';')[0];

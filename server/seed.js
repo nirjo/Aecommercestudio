@@ -115,13 +115,19 @@ async function seedDatabase(options = {}) {
   }
 
   const adminEmail = (options.adminEmail || process.env.ADMIN_EMAIL || 'admin@aielstudio.in').toLowerCase();
-  const adminPass = options.adminPassword || process.env.ADMIN_PASSWORD || 'AielAdmin#2026';
-  await db.query(
-    `INSERT INTO users (email, password_hash, name, phone, role, preferences_json)
-     VALUES ($1, $2, $3, $4, 'admin', '{}'::jsonb)
-     ON CONFLICT (email) DO NOTHING`,
-    [adminEmail, hashPassword(adminPass), 'AIEL Studio Admin', '+919150234277']
-  );
+  const adminPass = options.adminPassword || process.env.ADMIN_PASSWORD || crypto.randomBytes(16).toString('hex');
+  const existingAdmin = await db.query(`SELECT id FROM users WHERE email = $1`, [adminEmail]);
+  if (!existingAdmin.rows.length) {
+    await db.query(
+      `INSERT INTO users (email, password_hash, name, phone, role, preferences_json)
+       VALUES ($1, $2, $3, $4, 'admin', '{}'::jsonb)
+       ON CONFLICT (email) DO NOTHING`,
+      [adminEmail, hashPassword(adminPass), 'AIEL Studio Admin', '+919150234277']
+    );
+    if (!options.adminPassword && !process.env.ADMIN_PASSWORD && process.env.NODE_ENV !== 'test') {
+      console.log(`Initial admin account created for ${adminEmail}. Set ADMIN_PASSWORD in env or update via DB/CLI.`);
+    }
+  }
 
   const productIdsBySlug = {};
   for (const p of SEED_PRODUCTS) {
