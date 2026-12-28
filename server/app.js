@@ -14,6 +14,7 @@ const { registerOrderRoutes } = require('./routes/orders');
 const { registerReviewRoutes } = require('./routes/reviews');
 const { registerRefundRoutes } = require('./routes/refunds');
 const { registerExportRoutes } = require('./routes/export');
+const { registerAdminRoutes } = require('./routes/admin');
 
 let bootstrapPromise = null;
 async function ensureBootstrapped() {
@@ -71,6 +72,7 @@ function buildRouter() {
   registerReviewRoutes(router);
   registerRefundRoutes(router);
   registerExportRoutes(router);
+  registerAdminRoutes(router);
 
   return router;
 }
