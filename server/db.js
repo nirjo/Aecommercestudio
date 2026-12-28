@@ -1,6 +1,7 @@
 'use strict';
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
 let pgPool = null;
 let pgliteInstance = null;
@@ -28,7 +29,10 @@ async function getEngine() {
     return { mode: 'pg', engine: pgPool };
   }
 
-  const targetDir = process.env.PGLITE_DATA_DIR || path.join(process.cwd(), '.local-db');
+  const defaultDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), 'aiel-pgdata')
+    : path.join(process.cwd(), '.local-db');
+  const targetDir = process.env.PGLITE_DATA_DIR || defaultDir;
   if (!pgliteInstance || currentDataDir !== targetDir) {
     const { PGlite } = require('@electric-sql/pglite');
     if (targetDir !== ':memory:' && !targetDir.startsWith('memory://')) {
