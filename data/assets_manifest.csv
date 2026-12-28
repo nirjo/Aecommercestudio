@@ -1,0 +1,13 @@
+filename,relative_path,category,format,size_bytes,dimensions,notes
+AIEL-Custom-T-Shirt-Guide.pdf,assets/AIEL-Custom-T-Shirt-Guide.pdf,document,PDF,3962457,2 pages,"Customer guide covering Custom T-shirts pricing/packages, WhatsApp QR, and How Your Order Works."
+collection.webp,assets/collection.webp,image,WebP (VP8),240112,1254x1254,"2x2 sprite sheet of 627x627 tiles: top-left Essential, top-right Signature, bottom-left Elite, bottom-right blank tee canvas base."
+crew-tees.webp,assets/crew-tees.webp,image,WebP (VP8),232026,1402x1122,"Hero slide 3 image: matching navy Coast Club tees showing a small front logo and a large surf print on the back."
+photo-tee.webp,assets/photo-tee.webp,image,WebP (VP8),129942,1402x1122,"Hero slide 2 image: lavender T-shirt with a printed photo of three friends at sunset and the caption Pondy ’26."
+process.webp,assets/process.webp,image,WebP (VP8),285308,1536x1024,"2x2 sprite sheet for the 4 How It Works visual scenes (each tile 768x512, 1.5 aspect ratio)."
+studio.webp,assets/studio.webp,image,WebP (VP8),319892,1402x1122,"Hero slide 1 image: two models in cream Bloom and charcoal Pondy tees showing custom prints on the front and back."
+mark.svg,assets/mark.svg,image,SVG,220,50x50 viewBox,"AIEL favicon/brand mark (#101126 rounded square with #d8ff41 A monogram)."
+dm-400Regular.woff,assets/dm-400Regular.woff,font,WOFF,21348,,DM Sans 400 Regular font subset.
+dm-700Bold.woff,assets/dm-700Bold.woff,font,WOFF,21444,,DM Sans 700 Bold font subset.
+dm-license.txt,assets/dm-license.txt,license,TXT,4482,,SIL Open Font License Version 1.1 for DM Sans Project Authors.
+space.woff,assets/space.woff,font,WOFF,21080,,Space Grotesk 700 Bold font subset.
+space-license.txt,assets/space-license.txt,license,TXT,4495,,SIL Open Font License Version 1.1 for Space Grotesk Project Authors.
