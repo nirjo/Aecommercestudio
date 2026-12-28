@@ -31,7 +31,9 @@ function save(){
  try{localStorage.setItem(bagKey,JSON.stringify(items));stored=true}
  catch{stored=false;try{localStorage.removeItem(bagKey)}catch{}}
  updateCount();
+ window.dispatchEvent(new CustomEvent('aiel:bag-changed',{detail:items}));
 }
+window.addEventListener('aiel:bag-set',e=>{if(Array.isArray(e.detail)){items=e.detail;save();if(cart.open)renderBag()}});
 const shot=i=>`<span class="productshot pic${i}" role="img" aria-label="${plans[i].sample}"></span>`;
 function setup(){
  const points=Array.from({length:36},(_,i)=>{const r=i%2?51:60,a=i*Math.PI/18;return [60+r*Math.cos(a),60+r*Math.sin(a)].join(',')});
