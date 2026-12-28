@@ -4,6 +4,8 @@ const db = require('./db');
 const { seedDatabase } = require('./seed');
 const { Router } = require('./router');
 const { sendJson, sendError } = require('./http-utils');
+const { registerAuthRoutes } = require('./routes/auth');
+const { registerAccountRoutes } = require('./routes/account');
 
 let bootstrapPromise = null;
 async function ensureBootstrapped() {
@@ -50,6 +52,9 @@ function buildRouter() {
       }
     });
   });
+
+  registerAuthRoutes(router);
+  registerAccountRoutes(router);
 
   return router;
 }
