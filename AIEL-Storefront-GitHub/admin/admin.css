@@ -1,0 +1,115 @@
+/* Admin back office styles reusing AIEL tokens from style.css */
+.adm-shell {
+  min-height: 100vh;
+  background: var(--paper);
+}
+.adm-topbar {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 0;
+}
+.adm-topbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+.adm-brand .aiel-badge {
+  background: var(--lime);
+  color: var(--ink);
+  border: 0;
+}
+.adm-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+.adm-nav .aiel-tabs {
+  margin: 0;
+  padding: 10px 0;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+.adm-main {
+  padding-block: 28px 54px;
+}
+.adm-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.adm-kpi {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+.adm-kpi small {
+  display: block;
+  color: var(--grey);
+  font-size: 0.84rem;
+}
+.adm-kpi strong {
+  display: block;
+  font-size: 1.5rem;
+  margin-top: 4px;
+}
+.adm-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.adm-table th,
+.adm-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.adm-table th {
+  background: var(--soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.adm-table tr:last-child td {
+  border-bottom: 0;
+}
+.adm-inline-input {
+  width: 84px !important;
+  padding: 6px 8px !important;
+  font-size: 0.88rem !important;
+}
+.adm-btn-sm {
+  min-height: 34px !important;
+  padding: 5px 12px !important;
+  font-size: 0.83rem !important;
+}
+.adm-alert-banner {
+  background: #fff3cd;
+  color: #6b3f00;
+  border: 1px solid #f0d17b;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
