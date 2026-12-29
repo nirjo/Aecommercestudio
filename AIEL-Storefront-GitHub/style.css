@@ -57,11 +57,21 @@ header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 #131
 .hero{background:var(--purple);overflow:hidden;isolation:isolate;transition:background-color .48s ease;touch-action:pan-y pinch-zoom}
 .hero[data-slide="1"]{background:#fccfb5}
 .hero[data-slide="2"]{background:#baf1e0}
+.hero[data-slide="3"]{background:#ffd4db}
+.hero[data-slide="4"]{background:#c3dcf9}
 .hero-messages{display:grid}
 .hero-message{grid-area:1/1;min-width:0;transition:opacity .26s ease,transform .35s ease}
 .hero-message[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(6px);visibility:hidden}
-.hero-art>img{transition:opacity .48s ease}
-.hero-art>img[aria-hidden=true]{opacity:0}
+.hero-art>:is(img,.campaign){transition:opacity .48s ease}
+.hero-art>[aria-hidden=true]:is(img,.campaign){opacity:0}
+/* Keep each tall poster intact and show the fabric detail alongside it. */
+.campaign{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;container-type:size}
+.campaign img,.campaign::after{border:clamp(4px,.45vw,8px) solid #fff;box-shadow:0 10px 24px #10112725,0 1px 4px #10112724}
+.campaign img{position:relative;z-index:1;height:min(88cqh,82cqw);width:auto;rotate:-5deg}
+.campaign::after{content:"";box-sizing:border-box;width:min(67cqh,48cqw);aspect-ratio:1;margin-left:-6cqw;rotate:7deg;background-repeat:no-repeat}
+.campaign.bloom::after{background-image:url(assets/pondy-in-bloom.webp);background-size:275.5% auto;background-position:23% 43.65%}
+.campaign.coast::after{background-image:url(assets/wear-the-coast.webp);background-size:204% auto;background-position:100% 45%}
+.hero:is([data-slide="3"],[data-slide="4"]) .twinkle{left:0;top:4%;width:6%}
 .banner-controls{display:flex;align-items:center;margin:13px 0 -17px -6px;width:max-content;gap:2px}
 .banner-controls button{width:38px;height:42px;display:grid;place-items:center;position:relative;border-radius:9px}
 .banner-controls .banner-toggle{width:32px}
@@ -271,7 +281,7 @@ select{appearance:none;padding-right:35px;background:white url("data:image/svg+x
  .hero-actions .btn{font-size:.91rem;padding:10px 15px;min-height:47px;gap:7px}
  .hero-actions{gap:9px}
  .hero-art{width:59%}
- .hero-art img{object-position:47% center}
+ .hero-art>img{object-position:47% center}
  .hero-art .burst{width:90px;right:4%}
  .hero-art .burst strong{font-size:1.5rem}
  .footrow{grid-template-columns:1fr 1fr;gap:36px}
@@ -285,7 +295,8 @@ select{appearance:none;padding-right:35px;background:white url("data:image/svg+x
  :root{--width:90%;--edge:46px}
  .herowrap{display:flex;flex-direction:column;align-items:stretch}
  .hero-art{position:relative;inset:auto;width:111.12%;margin:0 -5.56%;height:auto;aspect-ratio:1.41;align-self:center}
- .hero-art img{width:100%;height:106%;object-fit:cover;object-position:50% 0;bottom:0;top:auto;mask-image:linear-gradient(180deg,transparent,#000 7%)}
+ .hero-art>img{width:100%;height:106%;object-fit:cover;object-position:50% 0;bottom:0;top:auto;mask-image:linear-gradient(180deg,transparent,#000 7%)}
+ .hero:is([data-slide="3"],[data-slide="4"]) .twinkle{left:2%;top:2%;width:8%}
  .twinkle{left:9%;top:8%;width:9%}
  .hero-art .burst{width:clamp(85px,20vw,135px);bottom:10%;right:6%}
  .hero-copy{text-align:center;padding:36px 0 23px;width:100%}

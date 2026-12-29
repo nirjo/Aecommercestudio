@@ -293,11 +293,12 @@ cart.addEventListener('click',e=>{
 // Keep the banner copy, offer and customizer selection together.
 function setupHighlights(){
  const root=$('.hero'), controls=$('.banner-controls'), toggle=$('.banner-toggle');
- const slides=$$('.hero-message'), images=$$('.hero-art > img'), indicators=$$('.banner-step');
+ const slides=$$('.hero-message'), images=$$('.hero-art img'), indicators=$$('.banner-step');
+ const artwork=images.map(img=>img.closest('.campaign')||img);
  const custom=$('.hero-actions [data-custom]'), burst=$('.hero-art .burst');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const period=6000;
- let active=0, paused=reduce.matches, inView=true, touching=false, start=null, timer;
+ let active=0, paused=reduce.matches, inView=true, touching=false, start=null, timer, pending=null;
  const hidden=()=>document.hidden || !inView || touching || !!$('dialog[open]');
  function schedule(){
   clearTimeout(timer);
@@ -316,23 +317,27 @@ function setupHighlights(){
  }
  function select(i,announce=true){
   const img=images[i];
+  pending=null;
   if(!img.complete || !img.naturalWidth){
-   if(announce)$('#bannerStatus').textContent='Loading the next photo.';
+   if(announce){
+    pending=i;
+    $('#bannerStatus').textContent='Loading the next photo.';
+   }
    schedule();return;
   }
   active=i;
   root.dataset.slide=String(i);
   slides.forEach((slide,k)=>{
    slide.setAttribute('aria-hidden',String(k!==i));
-   images[k].setAttribute('aria-hidden',String(k!==i));
+   artwork[k].setAttribute('aria-hidden',String(k!==i));
    if(k===i)indicators[k].setAttribute('aria-current','true');
    else indicators[k].removeAttribute('aria-current');
   });
-  custom.dataset.custom=String(i);
-  const offer=plans[i], amount=price(offer.cost);
+  custom.dataset.custom=slides[i].dataset.plan;
+  const offer=plans[custom.dataset.custom], amount=price(offer.cost);
   burst.querySelector('strong').textContent=amount;
   burst.setAttribute('aria-label',offer.name+' from '+amount+'. Shop packages');
-  if(announce)$('#bannerStatus').textContent='Slide '+(i+1)+' of '+slides.length+'. '+offer.name+' from '+amount+'.';
+  $('#bannerStatus').textContent=announce?'Slide '+(i+1)+' of '+slides.length+'. '+offer.name+' from '+amount+'.':'';
   schedule();
  }
  function move(dir,announce=true){
@@ -343,9 +348,11 @@ function setupHighlights(){
   schedule();
  }
  indicators.forEach((b,i)=>{
-  b.addEventListener('click',()=>{if(active!==i)select(i)});
+  b.addEventListener('click',()=>{if(active!==i||pending!==null)select(i)});
+  images[i].addEventListener('load',()=>{if(pending===i)select(i)});
   const unavailable=()=>{
    b.disabled=true;
+   if(pending===i){pending=null;$('#bannerStatus').textContent='This photo could not be loaded.'}
    if(active===i)move(1,false);
    if(indicators.filter(x=>!x.disabled).length<2){controls.hidden=true;playState(true)}
   };
