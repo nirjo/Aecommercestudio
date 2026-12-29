@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101127;
+  --color-lime: #D6FF3C;
+  --color-lavender: #D9CDFC;
+  --color-paper: #F6F6F9;
+}
+
+@layer base {
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}

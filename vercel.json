@@ -1,3 +1,6 @@
 {
-  "outputDirectory": "AIEL-Storefront-GitHub"
+  "framework": "nextjs",
+  "installCommand": "cd AIEL-Storefront-GitHub && npm install",
+  "buildCommand": "cd AIEL-Storefront-GitHub && npm run build",
+  "outputDirectory": "AIEL-Storefront-GitHub/.next"
 }

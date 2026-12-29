@@ -536,10 +536,7 @@
     if (e.target.id === 'aielGuestEmail') guestEmailInput = e.target.value.trim();
   });
 
-  // Reattach the panel only when the designer has replaced its settings.
-  const settingsObserver = new MutationObserver(function () {
-    if (!document.getElementById('aielEditorAddon')) enhanceEditorSettings();
-  });
+  const settingsObserver = new MutationObserver(enhanceEditorSettings);
   const bagObserver = new MutationObserver(enhanceBagModal);
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -547,12 +544,10 @@
     enhanceProductCards();
     const settingsEl = document.getElementById('settings');
     if (settingsEl) {
-      settingsObserver.observe(settingsEl, { childList: true });
+      settingsObserver.observe(settingsEl, { childList: true, subtree: true });
       const editorEl = document.getElementById('editor');
       if (editorEl) {
-        editorEl.addEventListener('click', function (event) {
-          if (event.target.closest('[data-prop], [data-qty]')) enhanceEditorSettings();
-        });
+        editorEl.addEventListener('click', function () { setTimeout(enhanceEditorSettings, 0); });
       }
     }
     const bagContent = document.getElementById('bagContent');
