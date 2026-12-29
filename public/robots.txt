@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account
+Disallow: /account/
+Disallow: /orders
+Disallow: /orders/
+Disallow: /checkout
+Disallow: /payment/
+
+Sitemap: https://aecommercestudio.vercel.app/sitemap.xml
