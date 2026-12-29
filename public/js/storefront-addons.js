@@ -365,6 +365,7 @@
           </select>
         </div>
         <a class="btn lime" href="/checkout" style="margin-top:0;margin-bottom:8px">Pay Online via Razorpay / Checkout</a>
+        <a class="btn outline" href="https://razorpay.me/@aielenterprises" target="_blank" rel="noopener noreferrer" style="margin-top:0;margin-bottom:8px">Quick Pay via Razorpay.me (@aielenterprises)</a>
         <button type="button" class="btn dark" id="aielPlaceOrderBtn" style="margin-top:0;margin-bottom:10px">Place Order &amp; Generate GST Invoice</button>
         ${bagOrderError ? `<div class="aiel-inline-msg err" style="margin-bottom:8px">${Store.escapeHTML(bagOrderError)}</div>` : ''}`;
     } finally {

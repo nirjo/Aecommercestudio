@@ -56,7 +56,7 @@ export default function CheckoutPage() {
   });
   const [fulfillmentMode, setFulfillmentMode] = useState<'pickup' | 'local_delivery' | 'courier'>('courier');
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express'>('standard');
-  const [paymentChoice, setPaymentChoice] = useState<'razorpay_full' | 'razorpay_advance' | 'cod' | 'cash_pickup'>('razorpay_full');
+  const [paymentChoice, setPaymentChoice] = useState<'razorpay_full' | 'razorpay_advance' | 'razorpay_me' | 'cod' | 'cash_pickup'>('razorpay_full');
   const [couponCode, setCouponCode] = useState('');
   const [existingOrderId, setExistingOrderId] = useState<string | null>(null);
   const [balanceOrder, setBalanceOrder] = useState<Record<string, unknown> | null>(null);
@@ -157,6 +157,13 @@ export default function CheckoutPage() {
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Could not initialize order.');
+      }
+
+      if (data.razorpayMeUrl) {
+        localStorage.removeItem('aiel-bag-v1');
+        window.open(data.razorpayMeUrl, '_blank', 'noopener,noreferrer');
+        window.location.href = `/payment/pending?orderId=${encodeURIComponent(data.orderId)}&method=razorpay_me`;
+        return;
       }
 
       if (data.offlineConfirmed) {
@@ -367,6 +374,13 @@ export default function CheckoutPage() {
                         <input type="radio" name="payChoice" checked={paymentChoice === 'razorpay_advance'} onChange={() => setPaymentChoice('razorpay_advance')} />
                         <div><strong>Pay 50% Advance Online</strong><div className="text-slate-500">Pay balance before delivery</div></div>
                       </label>
+                      <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2 sm:col-span-2 ${paymentChoice === 'razorpay_me' ? 'bg-[#F2EFFF] border-[#101127]' : ''}`}>
+                        <input type="radio" name="payChoice" checked={paymentChoice === 'razorpay_me'} onChange={() => setPaymentChoice('razorpay_me')} />
+                        <div>
+                          <strong>Razorpay.me Quick Pay (@aielenterprises)</strong>
+                          <div className="text-slate-500">Opens https://razorpay.me/@aielenterprises to pay directly via UPI, Cards, Netbanking or Wallets</div>
+                        </div>
+                      </label>
                       <label className={`p-3 rounded-xl border cursor-pointer flex items-start gap-2 ${paymentChoice === 'cod' ? 'bg-[#F2EFFF] border-[#101127]' : ''}`}>
                         <input type="radio" name="payChoice" checked={paymentChoice === 'cod'} onChange={() => setPaymentChoice('cod')} />
                         <div><strong>Cash on Delivery</strong><div className="text-slate-500">Pay cash when delivered</div></div>
@@ -457,7 +471,9 @@ export default function CheckoutPage() {
                   <span>
                     {paymentChoice === 'cod' || paymentChoice === 'cash_pickup'
                       ? 'Confirm Order'
-                      : `Pay Securely ₹${payableEstimate}`}
+                      : paymentChoice === 'razorpay_me'
+                        ? `Pay ₹${payableEstimate} via Razorpay.me`
+                        : `Pay Securely ₹${payableEstimate}`}
                   </span>
                 </button>
 

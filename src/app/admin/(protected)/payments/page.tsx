@@ -234,6 +234,10 @@ export default function AdminPaymentsPage() {
             <Link2 className="w-4 h-4" />
             <h2 className="font-bold text-sm">Generate Razorpay Payment Link (WhatsApp / IG / Balance)</h2>
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F2EFFF] border border-[#D9CDFC]">
+            <span className="font-semibold text-[#101127]">Direct Razorpay.me: <a href="https://razorpay.me/@aielenterprises" target="_blank" rel="noopener noreferrer" className="underline">https://razorpay.me/@aielenterprises</a></span>
+            <button type="button" onClick={() => navigator.clipboard.writeText('https://razorpay.me/@aielenterprises')} className="flex items-center gap-1 underline font-bold cursor-pointer"><Copy className="w-3 h-3" /> Copy</button>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <select
               value={linkForm.orderId}

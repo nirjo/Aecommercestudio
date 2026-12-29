@@ -380,6 +380,9 @@ export async function POST(req: NextRequest) {
     } else if (paymentChoice === 'cash_pickup') {
       paymentType = 'cash_pickup';
       payableNow = 0;
+    } else if (paymentChoice === 'razorpay_me') {
+      paymentType = 'full';
+      payableNow = grandTotal;
     }
 
     // Create internal order first
@@ -422,6 +425,18 @@ export async function POST(req: NextRequest) {
     }
 
     await adminDb.from('order_items').insert(finalOrderItems.map((fi) => ({ ...fi, order_id: order.id })));
+
+    // Razorpay.me (@aielenterprises) — keep payment_status pending until verified by owner
+    if (paymentChoice === 'razorpay_me') {
+      return NextResponse.json({
+        razorpayMeUrl: 'https://razorpay.me/@aielenterprises',
+        orderId: order.id,
+        orderNumber: order.order_number,
+        totalAmount: grandTotal,
+        remainingBalance: grandTotal,
+        paymentMethod: 'razorpay_me',
+      });
+    }
 
     // COD / Cash on Pickup skips Razorpay checkout
     if (paymentChoice === 'cod' || paymentChoice === 'cash_pickup') {
