@@ -156,7 +156,8 @@ $('#settings').addEventListener('change',async e=>{
  }catch{if(draft===selected){$('#uploadError').textContent='Use a valid PNG, JPG or WebP up to 12 MB.';el.value=''}}
  finally{setBusy(false)}
 });
-$('#settings').addEventListener('input',e=>{if(e.target.id==='words'){draft.text=e.target.value;if(draft.tier===2)face='back';refreshEditor()}});
+let wordsDebounceTimer=null;
+$('#settings').addEventListener('input',e=>{if(e.target.id==='words'){draft.text=e.target.value;if(draft.tier===2)face='back';clearTimeout(wordsDebounceTimer);wordsDebounceTimer=setTimeout(()=>{if(draft)refreshEditor()},80)}});
 editor.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;
  const {prop,value,qty:step,remove,face:side}=btn.dataset;
@@ -182,8 +183,16 @@ $('#downloadDesign').onclick=async()=>{
 
 // An on-device mockup of the selected print and placement.
 const teeOutline=new Path2D('M25 206 L100 124 Q116 103 139 85 L236 43 L258 37 Q317 65 370 37 L390 42 L477 77 Q503 89 524 120 L605 207 L520 296 L497 290 L497 580 Q465 580 430 580 Q305 587 225 580 L124 580 L127 289 L106 296 Z');
+const artImageCache=new Map();
+async function loadCachedArt(srcUrl){
+ if(artImageCache.has(srcUrl))return artImageCache.get(srcUrl);
+ const img=new Image();img.src=srcUrl;await img.decode();
+ if(artImageCache.size>=12)artImageCache.delete(artImageCache.keys().next().value);
+ artImageCache.set(srcUrl,img);
+ return img;
+}
 async function paint(item,side){
- await catalog.decode();
+ if(!catalog.complete||!catalog.naturalWidth)await catalog.decode();
  const cv=document.createElement('canvas');cv.width=cv.height=628;
  const g=cv.getContext('2d');
  g.drawImage(catalog,627,627,627,627,0,0,628,628);
@@ -207,7 +216,7 @@ async function paint(item,side){
  const totalH=fontSize*1.25*lines.length;
  let ty=y;
  if(art){
-  const src=new Image();src.src=art.src;await src.decode();
+  const src=await loadCachedArt(art.src);
   const ratio=Math.min((maxH-totalH-10)/src.height,w/src.width);
   const imgH=ratio*src.height,imgW=ratio*src.width;
   g.drawImage(src,cx-imgW/2,y,imgW,imgH);ty=y+imgH+7;

@@ -21,6 +21,8 @@
   let lastPlacedResult = null;
   let editorPinResult = null;
   let bagOrderError = '';
+  let editorMutating = false;
+  let bagMutating = false;
 
   function productForTier(tierIdx) {
     return Catalog.listProducts().find(function (p) { return p.tierIndex === tierIdx; }) || Catalog.listProducts()[tierIdx] || null;
@@ -121,41 +123,59 @@
   }
 
   function enhanceEditorSettings() {
+    if (editorMutating) return;
     const settingsEl = document.getElementById('settings');
     if (!settingsEl || typeof draft === 'undefined' || !draft) return;
     const prod = productForTier(draft.tier);
     if (!prod) return;
 
-    let box = document.getElementById('aielEditorAddon');
-    if (!box) {
-      box = document.createElement('div');
-      box.id = 'aielEditorAddon';
-      box.className = 'aiel-addon-box';
-      settingsEl.appendChild(box);
-    }
-
     const stock = Catalog.getStockForSelection(prod.id, draft.fit, draft.color, draft.size);
     const wishActive = Wishlist.isWishlisted(prod.id, { fit: draft.fit, color: draft.color, size: draft.size });
-    const stockBadge = stock <= 0
-      ? '<span class="aiel-stock-pill out">Out of stock for this variant</span>'
-      : stock <= 5
-        ? `<span class="aiel-stock-pill low">Only ${stock} left</span>`
-        : `<span class="aiel-stock-pill">In stock (${stock} left)</span>`;
+    const pinSig = editorPinResult
+      ? [editorPinResult.pincode || '', editorPinResult.error || '', editorPinResult.serviceable, editorPinResult.standardEtaDate || '', editorPinResult.codAvailable].join(':')
+      : '';
+    const sig = [prod.id, draft.fit, draft.color, draft.size, draft.qty, stock, wishActive, pinSig].join('|');
 
-    const addBtn = document.getElementById('add');
-    if (addBtn) {
-      addBtn.disabled = stock <= 0 || draft.qty > stock;
+    const existingBox = document.getElementById('aielEditorAddon');
+    if (existingBox && existingBox.parentElement === settingsEl && existingBox.dataset.sig === sig) {
+      const addBtn = document.getElementById('add');
+      if (addBtn) addBtn.disabled = stock <= 0 || draft.qty > stock;
+      return;
     }
 
-    const pinHtml = editorPinResult
-      ? (editorPinResult.error
-          ? `<div class="aiel-inline-msg err">${Store.escapeHTML(editorPinResult.error)}</div>`
-          : !editorPinResult.serviceable
-            ? `<div class="aiel-inline-msg err">PIN ${Store.escapeHTML(editorPinResult.pincode)} is unserviceable.</div>`
-            : `<div class="aiel-inline-msg ok">${Store.escapeHTML(editorPinResult.city)} · Std ${Store.escapeHTML(editorPinResult.standardEtaDate)} · ${editorPinResult.codAvailable ? 'COD available' : 'Prepaid only'}</div>`)
-      : '';
+    editorMutating = true;
+    settingsObserver.disconnect();
+    try {
+      let box = existingBox;
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'aielEditorAddon';
+        box.className = 'aiel-addon-box';
+        settingsEl.appendChild(box);
+      } else if (box.parentElement !== settingsEl) {
+        settingsEl.appendChild(box);
+      }
 
-    box.innerHTML = `
+      const stockBadge = stock <= 0
+        ? '<span class="aiel-stock-pill out">Out of stock for this variant</span>'
+        : stock <= 5
+          ? `<span class="aiel-stock-pill low">Only ${stock} left</span>`
+          : `<span class="aiel-stock-pill">In stock (${stock} left)</span>`;
+
+      const addBtn = document.getElementById('add');
+      if (addBtn) {
+        addBtn.disabled = stock <= 0 || draft.qty > stock;
+      }
+
+      const pinHtml = editorPinResult
+        ? (editorPinResult.error
+            ? `<div class="aiel-inline-msg err">${Store.escapeHTML(editorPinResult.error)}</div>`
+            : !editorPinResult.serviceable
+              ? `<div class="aiel-inline-msg err">PIN ${Store.escapeHTML(editorPinResult.pincode)} is unserviceable.</div>`
+              : `<div class="aiel-inline-msg ok">${Store.escapeHTML(editorPinResult.city)} · Std ${Store.escapeHTML(editorPinResult.standardEtaDate)} · ${editorPinResult.codAvailable ? 'COD available' : 'Prepaid only'}</div>`)
+        : '';
+
+      box.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         ${stockBadge}
         <button type="button" class="textbtn" id="aielEdWish">${wishActive ? 'Saved in wishlist ♥' : 'Save to wishlist ♡'}</button>
@@ -171,39 +191,44 @@
         <span style="color:var(--grey)">HSN ${Store.escapeHTML(prod.hsnCode)} · ${prod.gstRate}% GST extra</span>
         <a class="textbtn" href="product/?id=${encodeURIComponent(prod.id)}&fit=${encodeURIComponent(draft.fit)}&color=${encodeURIComponent(draft.color)}&size=${encodeURIComponent(draft.size)}">Full product page &amp; reviews</a>
       </div>`;
+      box.dataset.sig = sig;
+    } finally {
+      settingsObserver.observe(settingsEl, { childList: true });
+      editorMutating = false;
+    }
   }
 
   function enhanceBagModal() {
+    if (bagMutating) return;
     const bagContent = document.getElementById('bagContent');
     if (!bagContent) return;
 
-    if (lastPlacedResult && (!items || !items.length)) {
-      const ord = lastPlacedResult.order;
-      const inv = lastPlacedResult.invoice;
-      if (!document.getElementById('aielOrderReceipt')) {
-        const card = document.createElement('div');
-        card.id = 'aielOrderReceipt';
-        card.className = 'aiel-card soft';
-        card.style.margin = '18px 25px 0';
-        card.innerHTML = `
+    bagMutating = true;
+    bagObserver.disconnect();
+    try {
+      if (lastPlacedResult && (!items || !items.length)) {
+        const ord = lastPlacedResult.order;
+        const inv = lastPlacedResult.invoice;
+        if (!document.getElementById('aielOrderReceipt')) {
+          const card = document.createElement('div');
+          card.id = 'aielOrderReceipt';
+          card.className = 'aiel-card soft';
+          card.style.margin = '18px 25px 0';
+          card.innerHTML = `
           <h4 style="margin:0 0 6px">Order Confirmed: ${Store.escapeHTML(ord.orderNumber)}</h4>
           <p style="font-size:.9rem;margin:0 0 12px">GST Invoice <strong>${Store.escapeHTML(inv.invoiceNumber)}</strong> generated · Total ${Store.formatINR(ord.totalAmount)}</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <button type="button" class="btn dark" style="min-height:40px;padding:6px 14px;font-size:.86rem" id="aielDlLastInv">Download GST PDF</button>
             <a class="btn outline" style="min-height:40px;padding:6px 14px;font-size:.86rem" href="orders/">Track in Orders</a>
           </div>`;
-        bagContent.prepend(card);
+          bagContent.prepend(card);
+        }
+        return;
       }
-      return;
-    }
 
-    const bagMain = bagContent.querySelector('.bagmain');
-    const bagBottom = bagContent.querySelector('.bagbottom');
-    if (!bagMain || !bagBottom || typeof items === 'undefined' || !items.length) return;
-
-    // Avoid re-entrancy loop while mutating inside #bagContent
-    bagObserver.disconnect();
-    try {
+      const bagMain = bagContent.querySelector('.bagmain');
+      const bagBottom = bagContent.querySelector('.bagbottom');
+      if (!bagMain || !bagBottom || typeof items === 'undefined' || !items.length) return;
       const session = Auth.getSession();
       const addresses = session ? Auth.listAddresses(session.id) : [];
       if (!selectedAddressId && addresses.length) {
@@ -370,6 +395,7 @@
         ${bagOrderError ? `<div class="aiel-inline-msg err" style="margin-bottom:8px">${Store.escapeHTML(bagOrderError)}</div>` : ''}`;
     } finally {
       bagObserver.observe(bagContent, { childList: true });
+      bagMutating = false;
     }
   }
 
@@ -576,10 +602,14 @@
     syncPublishedCms();
     const settingsEl = document.getElementById('settings');
     if (settingsEl) {
-      settingsObserver.observe(settingsEl, { childList: true, subtree: true });
+      settingsObserver.observe(settingsEl, { childList: true });
       const editorEl = document.getElementById('editor');
       if (editorEl) {
-        editorEl.addEventListener('click', function () { setTimeout(enhanceEditorSettings, 0); });
+        editorEl.addEventListener('click', function (ev) {
+          if (ev.target.closest('[data-prop], [data-qty], [data-remove]')) {
+            setTimeout(enhanceEditorSettings, 0);
+          }
+        });
       }
     }
     const bagContent = document.getElementById('bagContent');
