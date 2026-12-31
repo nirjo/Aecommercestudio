@@ -38,15 +38,14 @@
       wishLink.setAttribute('aria-label', 'Open wishlist');
       wishLink.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="aiel-tool-badge" id="aielWishCount">0</span>`;
 
-      const acctLink = document.createElement('a');
-      acctLink.id = 'aielAcctTool';
-      acctLink.className = 'aiel-user-pill';
-      acctLink.href = 'account/';
-      acctLink.setAttribute('aria-label', 'Customer account and orders');
+      const authWrap = document.createElement('div');
+      authWrap.id = 'aielAuthWrap';
+      authWrap.className = 'aiel-auth-wrap';
+      authWrap.innerHTML = `<a id="aielLoginLink" class="aiel-user-pill" href="/login">Login</a><a id="aielRegisterLink" class="aiel-register-link" href="/register">Register</a>`;
 
       const bagBtn = document.getElementById('viewCart');
       tools.insertBefore(wishLink, bagBtn);
-      tools.insertBefore(acctLink, bagBtn);
+      tools.insertBefore(authWrap, bagBtn);
     }
 
     const copyRow = document.querySelector('footer .copyright');
@@ -58,20 +57,78 @@
       const links = document.createElement('div');
       links.className = 'aiel-footer-links-row';
       links.style.marginTop = '0';
-      links.innerHTML = `<a href="wishlist/">Wishlist</a><span>·</span><a href="account/">Account</a><span>·</span><a href="orders/">Orders</a>`;
+      links.innerHTML = `<a href="wishlist/">Wishlist</a><span>·</span><a href="/account">Account</a><span>·</span><a href="orders/">Orders</a>`;
       copyRow.appendChild(links);
     }
     syncHeaderBadges();
   }
 
+  let remoteAuthUser = null;
+
+  function renderAuthHeader() {
+    const wrap = document.getElementById('aielAuthWrap');
+    if (!wrap) return;
+    if (!remoteAuthUser) {
+      wrap.innerHTML = `<a id="aielLoginLink" class="aiel-user-pill" href="/login">Login</a><a id="aielRegisterLink" class="aiel-register-link" href="/register">Register</a>`;
+      return;
+    }
+    const firstName = Store.escapeHTML(remoteAuthUser.firstName || 'Account');
+    const avatarHtml = remoteAuthUser.avatarUrl
+      ? `<img class="aiel-avatar-img" src="${Store.escapeHTML(remoteAuthUser.avatarUrl)}" alt="${firstName}" referrerpolicy="no-referrer">`
+      : `<span class="aiel-avatar-fallback">${firstName.slice(0, 1).toUpperCase()}</span>`;
+
+    wrap.innerHTML = `
+      <div class="aiel-profile-menu">
+        <button type="button" id="aielProfileBtn" class="aiel-user-pill" aria-expanded="false" aria-haspopup="menu" aria-controls="aielProfileDropdown">
+          ${avatarHtml}<span>${firstName}</span>
+        </button>
+        <div id="aielProfileDropdown" class="aiel-profile-dropdown" role="menu" hidden>
+          <a role="menuitem" href="/account">My Account</a>
+          <a role="menuitem" href="/orders">My Orders</a>
+          <a role="menuitem" href="/wishlist">My Wishlist</a>
+          <a role="menuitem" href="/account#addresses">Saved Addresses</a>
+          <button role="menuitem" type="button" id="aielLogoutBtn" class="aiel-logout-item">Logout</button>
+        </div>
+      </div>`;
+
+    const btn = document.getElementById('aielProfileBtn');
+    const dd = document.getElementById('aielProfileDropdown');
+    if (btn && dd) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const open = dd.hidden;
+        dd.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+    const logoutBtn = document.getElementById('aielLogoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async function () {
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = 'Signing out…';
+        try {
+          await fetch('/api/auth/logout', { method: 'POST' });
+        } finally {
+          remoteAuthUser = null;
+          renderAuthHeader();
+        }
+      });
+    }
+  }
+
+  async function syncSupabaseAuthSession() {
+    try {
+      const res = await fetch('/api/auth/session', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      remoteAuthUser = data && data.authenticated ? data.user : null;
+      renderAuthHeader();
+    } catch (_) {}
+  }
+
   function syncHeaderBadges() {
     const wishBadge = document.getElementById('aielWishCount');
     if (wishBadge) wishBadge.textContent = String(Wishlist.listWishlist().length);
-    const acctLink = document.getElementById('aielAcctTool');
-    if (acctLink) {
-      const session = Auth.getSession();
-      acctLink.innerHTML = `<svg class="icon" style="width:16px;height:16px" aria-hidden="true"><use href="#i-user"/></svg><span>${session ? Store.escapeHTML(session.name.split(' ')[0]) : 'Account'}</span>`;
-    }
   }
 
   function enhanceProductCards() {
@@ -600,6 +657,25 @@
     injectHeaderAndFooterLinks();
     enhanceProductCards();
     syncPublishedCms();
+    syncSupabaseAuthSession();
+    document.addEventListener('click', function (e) {
+      const dd = document.getElementById('aielProfileDropdown');
+      const btn = document.getElementById('aielProfileBtn');
+      if (dd && !dd.hidden && !e.target.closest('.aiel-profile-menu')) {
+        dd.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const dd = document.getElementById('aielProfileDropdown');
+        const btn = document.getElementById('aielProfileBtn');
+        if (dd && !dd.hidden) {
+          dd.hidden = true;
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
     const settingsEl = document.getElementById('settings');
     if (settingsEl) {
       settingsObserver.observe(settingsEl, { childList: true });

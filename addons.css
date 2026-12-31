@@ -1,0 +1,386 @@
+/* Additive styles for new storefront hooks & subpages.
+   Reuses design tokens & patterns from style.css without altering any existing rules. */
+
+/* Minimal header tool icon links matching #viewCart */
+.aiel-tool-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.aiel-tool-link .icon {
+  width: 24px;
+  height: 24px;
+}
+.aiel-tool-badge {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--lime);
+  color: var(--ink);
+  line-height: 18px;
+  text-align: center;
+  padding-inline: 4px;
+}
+.aiel-user-pill {
+  font-size: 0.78rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.aiel-user-pill:hover {
+  background: var(--purple);
+}
+
+/* Minimal additive controls on product cards without shifting layout */
+.aiel-card-media-wrap {
+  position: relative;
+}
+.aiel-wish-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: transform 0.16s, background 0.16s;
+}
+.aiel-wish-btn:hover {
+  transform: scale(1.06);
+  background: #fff;
+}
+.aiel-wish-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
+}
+.aiel-wish-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.aiel-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--grey);
+}
+.aiel-card-meta a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.aiel-card-meta a:hover {
+  color: #643eb4;
+}
+.aiel-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Minimal additive panels inside #editor and #cart dialogs */
+.aiel-addon-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.aiel-addon-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.aiel-addon-row input {
+  flex: 1;
+}
+.aiel-inline-msg {
+  font-size: 0.88rem;
+  margin-top: 6px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+.aiel-inline-msg.ok {
+  color: #165e2e;
+  font-weight: 700;
+}
+.aiel-inline-msg.err {
+  color: #a51526;
+  font-weight: 700;
+}
+.aiel-stock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.aiel-stock-pill.low {
+  background: #fff3cd;
+  color: #7c4a03;
+}
+.aiel-stock-pill.out {
+  background: #fde8ea;
+  color: #a51526;
+}
+
+.aiel-fbt-strip {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.aiel-fbt-strip h4 {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+}
+.aiel-fbt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+.aiel-mini-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aiel-mini-card .line {
+  font-size: 0.92rem;
+}
+.aiel-mini-card small {
+  color: var(--grey);
+  font-size: 0.82rem;
+}
+.aiel-mini-card .btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  margin-top: auto;
+}
+
+.aiel-bag-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+.aiel-bag-summary-rows .line {
+  font-size: 0.95rem;
+}
+.aiel-bag-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.aiel-bag-actions-stack .btn {
+  margin-top: 0;
+}
+
+/* Subpages layout reusing .wrap and design tokens */
+.aiel-subpage {
+  padding-block: clamp(32px, 4vw, 58px);
+  min-height: 62vh;
+}
+.aiel-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.aiel-page-head p {
+  color: var(--grey);
+  margin-top: 6px;
+}
+.aiel-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.aiel-card.soft {
+  background: var(--soft);
+  border-color: transparent;
+}
+.aiel-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.aiel-grid-product {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: clamp(22px, 3vw, 44px);
+  align-items: start;
+}
+.aiel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.aiel-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aiel-field-group label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.aiel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.aiel-tabs button {
+  padding: 9px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: #fff;
+}
+.aiel-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.aiel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.aiel-badge.lime {
+  background: var(--lime);
+  border-color: transparent;
+}
+.aiel-badge.ok {
+  background: #e5f7ea;
+  color: #165e2e;
+  border-color: #bfe6ca;
+}
+.aiel-badge.warn {
+  background: #fff3cd;
+  color: #7c4a03;
+  border-color: #f3dc98;
+}
+.aiel-badge.danger {
+  background: #fde8ea;
+  color: #a51526;
+  border-color: #f4bec4;
+}
+
+.aiel-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  border-left: 2px solid var(--line);
+  margin-left: 8px;
+}
+.aiel-timeline li {
+  position: relative;
+  padding: 0 0 14px 18px;
+}
+.aiel-timeline li:last-child {
+  padding-bottom: 0;
+}
+.aiel-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--lime);
+}
+.aiel-timeline small {
+  display: block;
+  color: var(--grey);
+  font-size: 0.84rem;
+}
+
+.aiel-footer-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--grey);
+}
+.aiel-footer-links-row a:hover {
+  text-decoration: underline;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .aiel-grid-2,
+  .aiel-grid-product {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .aiel-user-pill span {
+    display: none;
+  }
+}
+
+/* Google OAuth Header Auth & Profile Dropdown */
+.aiel-auth-wrap{display:flex;align-items:center;gap:8px;position:relative}
+.aiel-register-link{font-size:.86rem;font-weight:700;padding:7px 12px;border-radius:100px;background:var(--ink);color:#fff;white-space:nowrap}
+.aiel-register-link:hover{opacity:.88}
+.aiel-profile-menu{position:relative}
+.aiel-avatar-img,.aiel-avatar-fallback{width:22px;height:22px;border-radius:50%;object-fit:cover;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.aiel-avatar-fallback{background:var(--ink);color:var(--lime)}
+.aiel-profile-dropdown{position:absolute;top:calc(100% + 10px);right:0;min-width:190px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 16px 42px #10112724;z-index:60;display:flex;flex-direction:column;gap:2px}
+.aiel-profile-dropdown a,.aiel-profile-dropdown button{display:flex;align-items:center;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.aiel-profile-dropdown a:hover,.aiel-profile-dropdown button:hover{background:var(--soft)}
+.aiel-profile-dropdown .aiel-logout-item{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px;padding-top:10px;color:#b42318}
+@media (max-width:640px){.aiel-register-link{display:none}}

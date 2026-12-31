@@ -30,8 +30,6 @@ const nextConfig: NextConfig = {
       { source: '/product/', destination: '/product/index.html' },
       { source: '/wishlist', destination: '/wishlist/index.html' },
       { source: '/wishlist/', destination: '/wishlist/index.html' },
-      { source: '/account', destination: '/account/index.html' },
-      { source: '/account/', destination: '/account/index.html' },
       { source: '/orders', destination: '/orders/index.html' },
       { source: '/orders/', destination: '/orders/index.html' },
     ];

@@ -80,6 +80,27 @@ export default function CheckoutPage() {
         .catch(() => {});
     }
 
+    fetch('/api/auth/session', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.authenticated && d.profile) {
+          const defAddr = Array.isArray(d.addresses) && d.addresses.length ? d.addresses[0] : null;
+          setCustomer((prev) => ({
+            ...prev,
+            name: prev.name || d.profile.full_name || '',
+            email: prev.email || d.profile.email || '',
+            phone: prev.phone || d.profile.phone || defAddr?.phone || '',
+            address: prev.address || (defAddr ? [defAddr.line1, defAddr.line2].filter(Boolean).join(', ') : ''),
+            city: defAddr?.city || prev.city,
+            state: defAddr?.state || prev.state,
+            stateCode: defAddr?.state_code || prev.stateCode,
+            pincode: defAddr?.pincode || prev.pincode,
+            gstin: prev.gstin || d.profile.gstin || '',
+          }));
+        }
+      })
+      .catch(() => {});
+
     try {
       const raw = localStorage.getItem('aiel-bag-v1');
       if (raw) {
