@@ -10,10 +10,15 @@ export async function GET(request: NextRequest) {
   const nextPath = getSafeRedirectPath(searchParams.get('next'), '/');
 
   if (oauthError) {
-    const message =
-      oauthError === 'access_denied'
-        ? 'Google sign-in was cancelled. You can try again anytime.'
-        : oauthErrorDesc || 'Could not sign in with Google. Please try again.';
+    let message = 'Could not sign in with Google. Please try again.';
+    if (oauthError === 'access_denied') {
+      message = 'Google sign-in was cancelled. You can try again anytime.';
+    } else if (oauthErrorDesc && /unable to exchange external code/i.test(oauthErrorDesc)) {
+      message =
+        'Google sign-in could not verify the authorization code with Supabase. Please try again (if this persists, verify the Google Client Secret in Supabase Auth Providers).';
+    } else if (oauthErrorDesc) {
+      message = oauthErrorDesc;
+    }
     const loginUrl = new URL('/login', origin);
     loginUrl.searchParams.set('error', message);
     if (nextPath !== '/') loginUrl.searchParams.set('next', nextPath);
