@@ -192,20 +192,45 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Server-side coupon validation
+    // Server-side coupon validation (strictly enforced before Razorpay order creation)
     let discountAmount = 0;
     let freeShipCoupon = false;
+    let appliedCouponRecord: Record<string, unknown> | null = null;
     const couponCode = String(body.couponCode || '').trim().toUpperCase();
     if (couponCode) {
       const { data: cpn } = await adminDb.from('coupons').select('*').eq('code', couponCode).eq('active', true).maybeSingle();
       if (!cpn) {
         return NextResponse.json({ error: `Coupon "${couponCode}" is invalid or inactive.` }, { status: 400 });
       }
+      if (cpn.starts_at && new Date(cpn.starts_at).getTime() > Date.now()) {
+        return NextResponse.json({ error: `Coupon "${couponCode}" is not active yet.` }, { status: 400 });
+      }
       if (cpn.expires_at && new Date(cpn.expires_at).getTime() < Date.now()) {
         return NextResponse.json({ error: `Coupon "${couponCode}" has expired.` }, { status: 400 });
       }
+      if (cpn.usage_limit != null && Number(cpn.usage_count || 0) >= Number(cpn.usage_limit)) {
+        return NextResponse.json({ error: `Coupon "${couponCode}" has reached its redemption limit.` }, { status: 400 });
+      }
       if (subtotal < Number(cpn.min_order_value || 0)) {
         return NextResponse.json({ error: `Minimum order of ₹${cpn.min_order_value} required for ${couponCode}.` }, { status: 400 });
+      }
+      if (cpn.first_order_only && (user?.id || email)) {
+        const ordQuery = adminDb.from('orders').select('id', { count: 'exact', head: true }).neq('payment_status', 'cancelled');
+        const { count } = user?.id
+          ? await ordQuery.eq('customer_id', user.id)
+          : await ordQuery.eq('customer_email', email);
+        if ((count || 0) > 0) {
+          return NextResponse.json({ error: `Coupon "${couponCode}" is valid for first-time customers only.` }, { status: 400 });
+        }
+      }
+      if (cpn.per_user_limit && (user?.id || email)) {
+        const redQuery = adminDb.from('coupon_redemptions').select('id', { count: 'exact', head: true }).eq('coupon_id', cpn.id);
+        const { count } = user?.id
+          ? await redQuery.eq('user_id', user.id)
+          : await redQuery.eq('customer_email', email);
+        if ((count || 0) >= Number(cpn.per_user_limit)) {
+          return NextResponse.json({ error: `You have already reached the usage limit for "${couponCode}".` }, { status: 400 });
+        }
       }
       if (cpn.type === 'percentage') {
         discountAmount = Math.round((subtotal * Number(cpn.value)) / 100 * 100) / 100;
@@ -215,6 +240,7 @@ export async function POST(req: NextRequest) {
       } else if (cpn.type === 'free_shipping') {
         freeShipCoupon = true;
       }
+      appliedCouponRecord = cpn;
     }
 
     // Server-side shipping calculation
@@ -323,6 +349,22 @@ export async function POST(req: NextRequest) {
 
       if (order) {
         await adminDb.from('order_items').insert(finalOrderItems.map((fi) => ({ ...fi, order_id: order.id })));
+
+    if (appliedCouponRecord) {
+      await adminDb.from('coupon_redemptions').insert({
+        coupon_id: appliedCouponRecord.id,
+        campaign_id: appliedCouponRecord.campaign_id || null,
+        order_id: order.id,
+        user_id: user?.id || null,
+        customer_email: email || null,
+        discount_amount: discountAmount,
+        order_subtotal: subtotal,
+      });
+      await adminDb
+        .from('coupons')
+        .update({ usage_count: Number(appliedCouponRecord.usage_count || 0) + 1 })
+        .eq('id', appliedCouponRecord.id);
+    }
         await adminDb.from('quotations').insert({
           quotation_number: qNumber,
           order_id: order.id,
@@ -425,6 +467,22 @@ export async function POST(req: NextRequest) {
     }
 
     await adminDb.from('order_items').insert(finalOrderItems.map((fi) => ({ ...fi, order_id: order.id })));
+
+    if (appliedCouponRecord) {
+      await adminDb.from('coupon_redemptions').insert({
+        coupon_id: appliedCouponRecord.id,
+        campaign_id: appliedCouponRecord.campaign_id || null,
+        order_id: order.id,
+        user_id: user?.id || null,
+        customer_email: email || null,
+        discount_amount: discountAmount,
+        order_subtotal: subtotal,
+      });
+      await adminDb
+        .from('coupons')
+        .update({ usage_count: Number(appliedCouponRecord.usage_count || 0) + 1 })
+        .eq('id', appliedCouponRecord.id);
+    }
 
     // Razorpay.me (@aielenterprises) — keep payment_status pending until verified by owner
     if (paymentChoice === 'razorpay_me') {

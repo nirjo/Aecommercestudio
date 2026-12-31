@@ -1,0 +1,372 @@
+/* AIEL Festive Campaign Engine (New Year 2027 & Reusable Festivals) */
+:root {
+  --fest-bg: #0b0c1a;
+  --fest-navy: #101127;
+  --fest-gold: #f5c542;
+  --fest-gold-soft: #ffe89e;
+  --fest-lime: #d6ff3c;
+}
+
+@keyframes aielGradShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes aielFloatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes aielShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes aielSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aielPulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214,255,60,0.45), 0 10px 28px rgba(16,17,39,0.38); }
+  50% { box-shadow: 0 0 0 8px rgba(214,255,60,0), 0 12px 32px rgba(245,197,66,0.38); }
+}
+
+/* Sticky Announcement Bar */
+#aiel-promo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: linear-gradient(90deg, #0b0c1a, #1d1540, #0b0c1a, #1a2410, #0b0c1a);
+  background-size: 300% 100%;
+  animation: aielGradShift 12s ease infinite;
+  color: #fff;
+  border-bottom: 1px solid rgba(245,197,66,0.35);
+  font-size: 0.85rem;
+}
+.aiel-pbar-inner {
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.aiel-pbar-msg {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fest-gold-soft);
+  text-shadow: 0 0 10px rgba(245,197,66,0.35);
+  transition: opacity 0.3s ease;
+}
+.aiel-pbar-timer {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(214,255,60,0.45);
+  color: var(--fest-lime);
+}
+.aiel-pbar-cta {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--fest-lime);
+  color: var(--fest-navy);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+.aiel-pbar-close {
+  color: rgba(255,255,255,0.72);
+  font-size: 1rem;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* Festive Campaign Showcase Strip */
+#aiel-offers {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #24194a 0%, #0b0c1a 55%, #070812 100%);
+  color: #fff;
+  padding: clamp(42px, 6vw, 76px) 0;
+  border-top: 1px solid rgba(245,197,66,0.25);
+  border-bottom: 1px solid rgba(245,197,66,0.25);
+}
+.aiel-fest-wrap {
+  width: min(92%, 1376px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.aiel-fest-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 30px;
+}
+.aiel-fest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245,197,66,0.5);
+  background: rgba(245,197,66,0.1);
+  color: var(--fest-gold-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.aiel-fest-title {
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  background: linear-gradient(90deg, #fff6cc, #f5c542, #fff6cc, #d6ff3c);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aielShimmer 6s linear infinite;
+}
+.aiel-fest-sub {
+  margin-top: 8px;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  color: var(--fest-lime);
+  letter-spacing: 0.06em;
+}
+.aiel-fest-tag {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+}
+.aiel-countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px auto;
+  flex-wrap: wrap;
+}
+.aiel-cd-box {
+  min-width: 72px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(245,197,66,0.35);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+.aiel-cd-box strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--fest-gold);
+  line-height: 1.1;
+}
+.aiel-cd-box span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.72);
+}
+.aiel-fest-ctas {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* Coupon Cards Grid (Perforated Glassmorphism) */
+.aiel-coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.aiel-coupon-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px dashed rgba(245,197,66,0.55);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.aiel-coupon-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--fest-lime);
+}
+.aiel-coupon-card.mega {
+  background: linear-gradient(145deg, rgba(245,197,66,0.18), rgba(214,255,60,0.08));
+  border-color: var(--fest-gold);
+}
+.aiel-coupon-pct {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--fest-lime);
+}
+.aiel-coupon-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(11,12,26,0.75);
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+}
+.aiel-coupon-copy {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--fest-lime);
+  color: var(--fest-navy);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.aiel-coupon-terms {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.4;
+}
+.aiel-scratch-mask {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f5c542, #c9971f);
+  color: #101127;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+/* Floating Gift Box Offers Button */
+#aiel-offers-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 50;
+  border: 1.5px solid var(--fest-gold);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #101127, #23184b);
+  color: #fff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  animation: aielFloatBounce 3s ease-in-out infinite, aielPulseGlow 2.8s ease-in-out infinite;
+}
+#aiel-offers-fab .fab-badge {
+  background: var(--fest-lime);
+  color: var(--fest-navy);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+}
+
+/* Expandable Offer Drawer */
+#aiel-offers-drawer {
+  position: fixed;
+  right: 18px;
+  bottom: 76px;
+  z-index: 55;
+  width: min(360px, calc(100vw - 36px));
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #0f1024;
+  color: #fff;
+  border: 1px solid rgba(245,197,66,0.45);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  padding: 18px;
+  animation: aielSlideUp 0.25s ease;
+}
+
+/* Toast Notifications (Bottom Left Desktop / Bottom Mobile) */
+#aiel-fest-toast {
+  position: fixed;
+  left: 18px;
+  bottom: 22px;
+  z-index: 52;
+  width: min(320px, calc(100vw - 36px));
+  border-radius: 16px;
+  background: #101127;
+  color: #fff;
+  border: 1px solid rgba(245,197,66,0.5);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  padding: 13px 15px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  animation: aielSlideUp 0.3s ease;
+}
+#aiel-fest-toast strong { display: block; font-size: 0.85rem; color: var(--fest-gold-soft); }
+#aiel-fest-toast span { font-size: 0.78rem; color: rgba(255,255,255,0.82); }
+
+/* Welcome Popup */
+#aiel-fest-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11,12,26,0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+#aiel-fest-popup {
+  max-width: 440px;
+  width: 100%;
+  border-radius: 28px;
+  padding: 32px 26px;
+  text-align: center;
+  background: radial-gradient(circle at top, #271b54, #0b0c1a 70%);
+  border: 1.5px solid rgba(245,197,66,0.65);
+  color: #fff;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.55);
+  position: relative;
+  animation: aielSlideUp 0.35s ease;
+}
+.aiel-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: rgba(255,255,255,0.75);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  #aiel-promo-bar,
+  .aiel-fest-title,
+  #aiel-offers-fab,
+  #aiel-offers-drawer,
+  #aiel-fest-toast,
+  #aiel-fest-popup {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #aiel-offers-fab { bottom: 16px; right: 14px; padding: 9px 13px; }
+  #aiel-fest-toast { bottom: 68px; left: 14px; width: calc(100vw - 28px); }
+}
