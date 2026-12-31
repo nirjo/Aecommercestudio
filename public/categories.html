@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop by Category | AIEL Design &amp; Printing Studio</title>
+<script defer src="/js/category-rail.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(92%,1160px);font:16px/1.5 system-ui,sans-serif;color:#101828;padding-bottom:48px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #dde1ea}
+strong{font-size:24px;letter-spacing:-1px}
+a{color:#a51663;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #165fbd;outline-offset:3px}
+h1,h2{letter-spacing:-.045em;line-height:1.1}
+h1{font-size:clamp(32px,5vw,58px);margin:36px 0 24px}
+h2{font-size:clamp(26px,4vw,42px);margin:12px 0}
+#selection:empty{display:none}
+#selection{display:flex;align-items:center;gap:5%;padding:20px;background:#f6f7fa;border-radius:22px;margin-bottom:28px}
+img{display:block;width:100%;height:auto;border-radius:16px;aspect-ratio:1;object-fit:cover;background:#f6f7fa}
+#selection img{width:32%;max-width:300px}
+.cta,.packages{display:inline-block;padding:12px 16px;font-weight:650}
+.cta{background:#101828;color:white;text-decoration:none;border-radius:10px}
+#category-directory{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 14px}
+#category-directory a{font-weight:650;color:inherit;text-align:center;text-decoration:none}
+#category-directory img{margin-bottom:10px}
+#category-directory a:is(:hover,[aria-current]) img{outline:3px solid #ca1f7b}
+@media(max-width:850px){#category-directory{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){#category-directory{grid-template-columns:repeat(2,1fr);font-size:14px}#selection{display:block}#selection img{width:55%;margin:0 auto 14px}}
+</style>
+</head>
+<body>
+<header><strong>AIEL Studio</strong><a href="/#aiel-categories">← Back to shop</a></header>
+<main>
+<h1>Shop by Category</h1>
+<div id="selection"></div>
+<nav id="category-directory" aria-label="Product categories"></nav>
+<noscript>Enable JavaScript to browse categories.</noscript>
+</main>
+</body>
+</html>

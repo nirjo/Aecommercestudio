@@ -8,8 +8,6 @@
       slug: 'regular-tshirts',
       image: '/images/categories/regular-tshirts.webp',
       altText: 'Premium regular-fit 180 GSM round-neck cotton T-shirt with minimal chest print on light grey studio background',
-      action: 'custom',
-      plan: '0',
     },
     {
       id: 'oversized-tshirts',
@@ -17,8 +15,6 @@
       slug: 'oversized-tshirts',
       image: '/images/categories/oversized-tshirts.webp',
       altText: 'Model wearing a heavyweight oversized streetwear cotton T-shirt with dropped shoulders and minimal graphic print',
-      action: 'custom',
-      plan: '1',
     },
     {
       id: 'acid-wash-tshirts',
@@ -26,8 +22,6 @@
       slug: 'acid-wash-tshirts',
       image: '/images/categories/acid-wash-tshirts.webp',
       altText: 'Charcoal-black 240 GSM heavyweight acid wash oversized T-shirt with vintage texture and bold back graphic',
-      action: 'custom',
-      plan: '2',
     },
     {
       id: 'polo-tshirts',
@@ -35,7 +29,6 @@
       slug: 'polo-tshirts',
       image: '/images/categories/polo-tshirts.webp',
       altText: 'Navy-blue corporate pique polo T-shirt with structured collar, two-button placket, and small chest emblem',
-      action: 'wa',
     },
     {
       id: 'jerseys',
@@ -43,7 +36,6 @@
       slug: 'jerseys',
       image: '/images/categories/jerseys.webp',
       altText: 'Vibrant royal-blue and black customized polyester sports jersey with printed number 27',
-      action: 'wa',
     },
     {
       id: 'mugs',
@@ -51,7 +43,6 @@
       slug: 'mugs',
       image: '/images/categories/mugs.webp',
       altText: 'Glossy white ceramic personalized coffee mug with colourful custom printed artwork and visible handle',
-      action: 'wa',
     },
     {
       id: 'tote-bags',
@@ -59,7 +50,6 @@
       slug: 'tote-bags',
       image: '/images/categories/tote-bags.webp',
       altText: 'Natural beige cotton canvas tote bag with minimal botanical line-art print and shoulder handles',
-      action: 'wa',
     },
     {
       id: 'mobile-cases',
@@ -67,7 +57,6 @@
       slug: 'mobile-cases',
       image: '/images/categories/mobile-cases.webp',
       altText: 'Three customized smartphone back cases with modern matte and glossy printed designs and camera cutouts',
-      action: 'wa',
     },
     {
       id: 'corporate-gifts',
@@ -75,7 +64,6 @@
       slug: 'corporate-gifts',
       image: '/images/categories/corporate-gifts.webp',
       altText: 'Corporate employee welcome gift box featuring notebook, metal bottle, pen, mug, and keychain',
-      action: 'wa',
     },
     {
       id: 'visiting-cards',
@@ -83,11 +71,44 @@
       slug: 'visiting-cards',
       image: '/images/categories/visiting-cards.webp',
       altText: 'Stack of thick matte-finish visiting cards in black, white, and magenta branding on light grey background',
-      action: 'wa',
     },
   ];
 
+  function renderDirectory(grid) {
+    const details = {
+      'regular-tshirts': 'Choose your size, colour and print placement.',
+      'oversized-tshirts': 'Tell us your preferred colour, size and front or back design.',
+      'acid-wash-tshirts': 'Choose a washed finish and share your artwork size.',
+      'polo-tshirts': 'Share your team size, polo colours and logo placement.',
+      jerseys: 'Send your team colours, player names, numbers and sizes.',
+      mugs: 'Choose a photo, message or logo for your mug.',
+      'tote-bags': 'Tell us your bag size, quantity and design.',
+      'mobile-cases': 'Include your exact phone model and preferred artwork.',
+      'corporate-gifts': 'Share your budget per kit, quantity and event date.',
+      'visiting-cards': 'Tell us the quantity, finish and whether to print both sides.'
+    };
+    const slug = new URLSearchParams(location.search).get('category');
+    const selected = CATEGORIES.find(cat => cat.slug === slug);
+    if (selected) {
+      document.title = selected.name + ' | AIEL Studio';
+      const message = encodeURIComponent('Hi AIEL! Please share options and pricing for ' + selected.name + '.');
+      document.getElementById('selection').innerHTML = `
+        <img src="${selected.image}" alt="${selected.altText}" width="360" height="360">
+        <div><a href="/categories.html">All categories</a>
+        <h2>${selected.name}</h2><p>${details[selected.slug]}</p>
+        <a class="cta" href="https://wa.me/919150234277?text=${message}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a>
+        ${CATEGORIES.indexOf(selected) < 3 ? '<a class="packages" href="/#shop">See print packages</a>' : ''}</div>`;
+    }
+    grid.innerHTML = CATEGORIES.map(cat => `
+      <a href="/categories.html?category=${cat.slug}" ${selected === cat ? 'aria-current="page"' : ''}>
+        <img src="${cat.image}" width="280" height="280" alt="" loading="lazy">
+        ${cat.name}
+      </a>`).join('');
+  }
+
   function buildRail() {
+    const grid = document.getElementById('category-directory');
+    if (grid) return renderDirectory(grid);
     const shopSection = document.getElementById('shop');
     if (!shopSection || document.getElementById('aiel-categories')) return;
 
@@ -109,11 +130,7 @@
         </span>
         <span class="aiel-cat-label">${cat.name}</span>`;
 
-      if (cat.action === 'custom') {
-        return `<a href="?category=${cat.slug}#shop" class="aiel-cat-card${isActive ? ' is-active' : ''}" role="listitem" data-cat-slug="${cat.slug}" data-custom="${cat.plan}" aria-label="${cat.name}">${inner}</a>`;
-      }
-      const waText = encodeURIComponent(`Hi AIEL! I'd like to order custom ${cat.name}. Please share options and pricing.`);
-      return `<a class="aiel-cat-card${isActive ? ' is-active' : ''}" role="listitem" data-cat-slug="${cat.slug}" href="https://wa.me/919150234277?text=${waText}" target="_blank" rel="noopener noreferrer" aria-label="${cat.name} (opens WhatsApp)">${inner}</a>`;
+      return `<a href="/categories.html?category=${cat.slug}" class="aiel-cat-card${isActive ? ' is-active' : ''}" data-cat-slug="${cat.slug}" aria-label="${cat.name}">${inner}</a>`;
     }).join('');
 
     section.innerHTML = `
@@ -123,7 +140,7 @@
           <p class="aiel-cat-subtitle">Find your favourite product. Make it uniquely yours.</p>
         </div>
         <div class="aiel-cat-actions">
-          <a class="aiel-cat-viewall" href="#shop">View All Categories</a>
+          <a class="aiel-cat-viewall" href="/categories.html">View All Categories</a>
           <div class="aiel-cat-nav" aria-label="Category carousel controls">
             <button type="button" class="aiel-cat-arrow" id="aielCatPrev" aria-label="Scroll categories left">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -134,7 +151,7 @@
           </div>
         </div>
       </div>
-      <div class="aiel-cat-track" id="aielCatTrack" tabindex="0" role="list" aria-label="Product categories">${itemsHtml}</div>
+      <div class="aiel-cat-track" id="aielCatTrack" tabindex="0" role="group" aria-label="Product categories">${itemsHtml}</div>
       <div class="aiel-cat-progress" aria-hidden="true"><div class="aiel-cat-progress-bar" id="aielCatProgress"></div></div>`;
 
     shopSection.parentNode.insertBefore(section, shopSection);
@@ -177,19 +194,6 @@
     nextBtn.addEventListener('click', () => scrollByStep(1));
     track.addEventListener('scroll', updateScrollUI, { passive: true });
     window.addEventListener('resize', updateScrollUI, { passive: true });
-
-    // Highlight active category & preserve browser history on click
-    track.addEventListener('click', (e) => {
-      const card = e.target.closest('.aiel-cat-card[data-cat-slug]');
-      if (!card || card.getAttribute('target') === '_blank') return;
-      const slug = card.dataset.catSlug;
-      track.querySelectorAll('.aiel-cat-card').forEach((c) => c.classList.toggle('is-active', c.dataset.catSlug === slug));
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set('category', slug);
-        window.history.pushState({ category: slug }, '', u.toString());
-      } catch (_) {}
-    });
 
     // Keyboard arrow navigation
     track.addEventListener('keydown', (e) => {
